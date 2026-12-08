@@ -1,9 +1,9 @@
 // Global site settings. Fill the TODO values before launch.
 
 export const site = {
-  name: 'M/Y Brina 1',
+  name: 'Brina Liveaboard',
   company: 'Elwasseem Red Sea Liveaboards',
-  tagline: 'Red Sea liveaboard from Sharm el Sheikh',
+  tagline: 'Red Sea diving from Sharm el Sheikh',
   description:
     'M/Y Brina 1 is a 31 m liveaboard for up to 20 divers, sailing the Classic North of the Red Sea from Sharm el Sheikh: Ras Mohammed, Thistlegorm, Tiran and Abu Nuhas.',
   url: 'https://liveaboard-brina1-redsea.com',
