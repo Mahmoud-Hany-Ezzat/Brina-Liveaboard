@@ -9,7 +9,7 @@ const it: Dict = {
   meta: {
     tagline: 'Immersioni nel Mar Rosso da Sharm el Sheikh',
     description:
-      "M/Y VIP Brina è una crociera subacquea di 31 m per un massimo di 20 sub, sul Classic North del Mar Rosso da Sharm el Sheikh: Ras Mohammed, Thistlegorm, Tiran e Abu Nuhas.",
+      "VIP Brina è una crociera subacquea di 31 m per un massimo di 20 sub, sul Classic North del Mar Rosso da Sharm el Sheikh: Ras Mohammed, Thistlegorm, Tiran e Abu Nuhas.",
   },
 
   nav: { boat: 'La barca', itinerary: 'Itinerario', schedule: 'Date e prezzi', contact: 'Contatti' },
@@ -91,7 +91,7 @@ const it: Dict = {
   },
 
   home: {
-    heroAlt: "M/Y VIP Brina di fianco sull'acqua blu profondo",
+    heroAlt: "VIP Brina di fianco sull'acqua blu profondo",
     h1: 'VIP Brina, crociera subacquea nel Mar Rosso da Sharm el Sheikh',
     est: 'Dal',
     line: 'Una settimana sul Classic North del Mar Rosso, partendo da Sharm el Sheikh.',
@@ -108,7 +108,7 @@ const it: Dict = {
       { unit: '/giorno', label: 'Immersioni, più una notturna' },
     ],
     figAlt: "VIP Brina ormeggiata nell'acqua turchese",
-    figCaption: 'Fig. 01 · M/Y VIP Brina in banchina',
+    figCaption: 'Fig. 01 · VIP Brina in banchina',
     onboard: 'A bordo',
     onboardTitle: 'Pensata per i gruppi che vogliono la barca <span class="accent">tutta per sé</span>.',
     onboardLead:
@@ -163,7 +163,7 @@ const it: Dict = {
   boat: {
     title: 'La barca',
     description:
-      'M/Y VIP Brina: crociera subacquea in legno di 31 m con 10 cabine con bagno per 20 ospiti, Nitrox, due tender RIB e salone rinnovato. Scheda tecnica, cabine e piano dei ponti.',
+      'VIP Brina: crociera subacquea in legno di 31 m con 10 cabine con bagno per 20 ospiti, Nitrox, due tender RIB e salone rinnovato. Scheda tecnica, cabine e piano dei ponti.',
     heroAlt: 'VIP Brina in navigazione, vista di prua',
     heroTitle: 'La <em class="accent">barca</em>',
     lead: '31 metri, dieci cabine con bagno, venti ospiti. Comoda, ben tenuta e pensata attorno alle immersioni.',
@@ -272,7 +272,7 @@ const it: Dict = {
   itineraryPage: {
     title: 'Itinerario Classic North',
     description:
-      'Crociera subacquea Classic North da Sharm el Sheikh: Ras Mohammed, SS Thistlegorm, Stretto di Tiran e i relitti di Abu Nuhas, a bordo di M/Y VIP Brina.',
+      'Crociera subacquea Classic North da Sharm el Sheikh: Ras Mohammed, SS Thistlegorm, Stretto di Tiran e i relitti di Abu Nuhas, a bordo di VIP Brina.',
     heroAlt: 'Barriera corallina con banchi di anthias nel Mar Rosso settentrionale',
     heroTitle: 'Il <em class="accent">Classic North</em>',
     meta: ['7 notti', 'Fino a 3 immersioni al giorno', '5 zone', 'Reef e relitti'],
@@ -311,7 +311,7 @@ const it: Dict = {
 
   contact: {
     title: 'Contatti e prenotazioni',
-    description: 'Chiedi date e prezzi del noleggio esclusivo di M/Y VIP Brina: diving club, agenzie e gruppi fino a 20 ospiti.',
+    description: 'Chiedi date e prezzi del noleggio esclusivo di VIP Brina: diving club, agenzie e gruppi fino a 20 ospiti.',
     eyebrow: 'Contatti e prenotazioni',
     heading: 'Parlaci del <span class="accent">tuo gruppo</span>',
     lead: 'VIP Brina si prenota a noleggio esclusivo, per diving club, agenzie e gruppi di amici fino a 20 persone. Indicaci settimana e numero di persone e ti risponderemo con disponibilità e preventivo.',
@@ -334,7 +334,7 @@ const it: Dict = {
     privacyDescription: 'Informativa sulla privacy del sito VIP Brina Liveaboard.',
     privacyText: "Testo provvisorio. L'informativa definitiva sarà pubblicata qui prima del lancio.",
     termsTitle: 'Condizioni di prenotazione',
-    termsDescription: 'Condizioni di prenotazione e di cancellazione per i noleggi di M/Y VIP Brina.',
+    termsDescription: 'Condizioni di prenotazione e di cancellazione per i noleggi di VIP Brina.',
     termsText: 'Testo provvisorio. Acconto, cancellazione e requisiti per le immersioni saranno pubblicati qui prima del lancio.',
   },
 };

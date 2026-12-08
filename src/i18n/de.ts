@@ -9,7 +9,7 @@ const de: Dict = {
   meta: {
     tagline: 'Tauchen im Roten Meer ab Sharm el Sheikh',
     description:
-      'M/Y VIP Brina ist ein 31-m-Tauchsafarischiff für bis zu 20 Taucher auf der Classic-North-Route im Roten Meer ab Sharm el Sheikh: Ras Mohammed, Thistlegorm, Tiran und Abu Nuhas.',
+      'VIP Brina ist ein 31-m-Tauchsafarischiff für bis zu 20 Taucher auf der Classic-North-Route im Roten Meer ab Sharm el Sheikh: Ras Mohammed, Thistlegorm, Tiran und Abu Nuhas.',
   },
 
   nav: { boat: 'Das Schiff', itinerary: 'Route', schedule: 'Termine & Preise', contact: 'Kontakt' },
@@ -91,7 +91,7 @@ const de: Dict = {
   },
 
   home: {
-    heroAlt: 'M/Y VIP Brina längsseits auf tiefblauem Wasser',
+    heroAlt: 'VIP Brina längsseits auf tiefblauem Wasser',
     h1: 'VIP Brina, Tauchsafari im Roten Meer ab Sharm el Sheikh',
     est: 'Seit',
     line: 'Eine Woche auf der Classic North im Roten Meer, ab Sharm el Sheikh.',
@@ -108,7 +108,7 @@ const de: Dict = {
       { unit: '/Tag', label: 'Tauchgänge, plus Nachttauchgang' },
     ],
     figAlt: 'VIP Brina vertäut in klarem türkisfarbenem Wasser',
-    figCaption: 'Abb. 01 · M/Y VIP Brina am Steg',
+    figCaption: 'Abb. 01 · VIP Brina am Steg',
     onboard: 'An Bord',
     onboardTitle: 'Gebaut für Gruppen, die das Schiff <span class="accent">für sich</span> wollen.',
     onboardLead:
@@ -163,7 +163,7 @@ const de: Dict = {
   boat: {
     title: 'Das Schiff',
     description:
-      'M/Y VIP Brina: 31-m-Tauchsafarischiff aus Holz mit 10 Kabinen mit Bad für 20 Gäste, Nitrox, zwei RIB-Beibooten und renoviertem Salon. Technische Daten, Kabinen und Decksplan.',
+      'VIP Brina: 31-m-Tauchsafarischiff aus Holz mit 10 Kabinen mit Bad für 20 Gäste, Nitrox, zwei RIB-Beibooten und renoviertem Salon. Technische Daten, Kabinen und Decksplan.',
     heroAlt: 'VIP Brina in Fahrt, von vorn gesehen',
     heroTitle: 'Das <em class="accent">Schiff</em>',
     lead: '31 Meter, zehn Kabinen mit Bad, zwanzig Gäste. Bequem, gepflegt und rund ums Tauchen eingerichtet.',
@@ -272,7 +272,7 @@ const de: Dict = {
   itineraryPage: {
     title: 'Route Classic North',
     description:
-      'Classic-North-Tauchsafari ab Sharm el Sheikh: Ras Mohammed, SS Thistlegorm, Straße von Tiran und die Wracks von Abu Nuhas, an Bord der M/Y VIP Brina.',
+      'Classic-North-Tauchsafari ab Sharm el Sheikh: Ras Mohammed, SS Thistlegorm, Straße von Tiran und die Wracks von Abu Nuhas, an Bord der VIP Brina.',
     heroAlt: 'Korallenriff mit Schwärmen von Fahnenbarschen im nördlichen Roten Meer',
     heroTitle: 'Die <em class="accent">Classic North</em>',
     meta: ['7 Nächte', 'Bis zu 3 Tauchgänge am Tag', '5 Gebiete', 'Riffe & Wracks'],
@@ -311,7 +311,7 @@ const de: Dict = {
 
   contact: {
     title: 'Kontakt & Buchung',
-    description: 'Frag nach Terminen und Vollcharter-Preisen für M/Y VIP Brina: Tauchclubs, Agenturen und Gruppen bis 20 Gäste.',
+    description: 'Frag nach Terminen und Vollcharter-Preisen für VIP Brina: Tauchclubs, Agenturen und Gruppen bis 20 Gäste.',
     eyebrow: 'Kontakt & Buchung',
     heading: 'Erzähl uns von <span class="accent">deiner Gruppe</span>',
     lead: 'VIP Brina wird als Vollcharter gebucht, für Tauchclubs, Agenturen und Freundesgruppen bis 20 Personen. Schick uns Woche und Gruppengröße, und wir melden uns mit freien Terminen und einem Angebot.',
@@ -334,7 +334,7 @@ const de: Dict = {
     privacyDescription: 'Datenschutzerklärung der Website VIP Brina Liveaboard.',
     privacyText: 'Platzhalter. Die endgültige Datenschutzerklärung wird hier vor dem Start veröffentlicht.',
     termsTitle: 'Buchungs\u00ADbedingungen',
-    termsDescription: 'Buchungs- und Stornobedingungen für Charter der M/Y VIP Brina.',
+    termsDescription: 'Buchungs- und Stornobedingungen für Charter der VIP Brina.',
     termsText: 'Platzhalter. Anzahlung, Stornierung und Tauchvoraussetzungen werden hier vor dem Start veröffentlicht.',
   },
 };

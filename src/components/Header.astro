@@ -62,11 +62,21 @@ const route = routeOf(Astro.url.pathname);
 <script>
   const header = document.querySelector<HTMLElement>('[data-header]')!;
   const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
-  toggle.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') !== 'true';
+  const setMenu = (open: boolean) => {
     toggle.setAttribute('aria-expanded', String(open));
     header.classList.toggle('is-open', open);
     document.body.style.overflow = open ? 'hidden' : '';
+  };
+  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+  // Close the menu when a header link is followed, so the page never stays locked behind it.
+  header.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  // Pages restored from the back/forward cache come back exactly as they were left: reset the bar.
+  addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    setMenu(false);
+    header.classList.remove('is-hidden');
+    const lang = header.querySelector('details');
+    if (lang) lang.open = false;
   });
   // Solid bar once the page scrolls; hides while scrolling down, returns on scroll up.
   let last = scrollY;

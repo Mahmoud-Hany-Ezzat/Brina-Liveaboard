@@ -8,7 +8,7 @@ const en = {
   meta: {
     tagline: 'Red Sea diving from Sharm el Sheikh',
     description:
-      'M/Y VIP Brina is a 31 m liveaboard for up to 20 divers, sailing the Classic North of the Red Sea from Sharm el Sheikh: Ras Mohammed, Thistlegorm, Tiran and Abu Nuhas.',
+      'VIP Brina is a 31 m liveaboard for up to 20 divers, sailing the Classic North of the Red Sea from Sharm el Sheikh: Ras Mohammed, Thistlegorm, Tiran and Abu Nuhas.',
   },
 
   nav: { boat: 'The Boat', itinerary: 'Itinerary', schedule: 'Dates & Prices', contact: 'Contact' },
@@ -80,7 +80,7 @@ const en = {
   },
 
   home: {
-    heroAlt: 'M/Y VIP Brina broadside on deep blue water',
+    heroAlt: 'VIP Brina broadside on deep blue water',
     h1: 'VIP Brina, Red Sea liveaboard from Sharm el Sheikh',
     est: 'Est.',
     line: "A week on the Red Sea's Classic North, out of Sharm el Sheikh.",
@@ -97,7 +97,7 @@ const en = {
       { unit: '/day', label: 'Dives, plus a night dive' },
     ],
     figAlt: 'VIP Brina moored in clear turquoise water',
-    figCaption: 'Fig. 01 · M/Y VIP Brina alongside',
+    figCaption: 'Fig. 01 · VIP Brina alongside',
     onboard: 'On board',
     onboardTitle: 'Built for groups who want the boat to <span class="accent">themselves</span>.',
     onboardLead:
@@ -151,7 +151,7 @@ const en = {
   boat: {
     title: 'The Boat',
     description:
-      'M/Y VIP Brina: 31 m wooden liveaboard with 10 en-suite cabins for 20 guests, Nitrox, two RIB tenders and a refitted saloon. Full specs, cabins and deck plan.',
+      'VIP Brina: 31 m wooden liveaboard with 10 en-suite cabins for 20 guests, Nitrox, two RIB tenders and a refitted saloon. Full specs, cabins and deck plan.',
     heroAlt: 'VIP Brina under way, seen head-on',
     heroTitle: 'The <em class="accent">boat</em>',
     lead: '31 metres, ten en-suite cabins, twenty guests. Comfortable, well kept, and laid out around the diving.',
@@ -260,7 +260,7 @@ const en = {
   itineraryPage: {
     title: 'Classic North Itinerary',
     description:
-      'Classic North liveaboard from Sharm el Sheikh: Ras Mohammed, SS Thistlegorm, Straits of Tiran and the Abu Nuhas wrecks, aboard M/Y VIP Brina.',
+      'Classic North liveaboard from Sharm el Sheikh: Ras Mohammed, SS Thistlegorm, Straits of Tiran and the Abu Nuhas wrecks, aboard VIP Brina.',
     heroAlt: 'Coral reef with schools of anthias in the northern Red Sea',
     heroTitle: 'The <em class="accent">Classic North</em>',
     meta: ['7 nights', 'Up to 3 dives a day', '5 areas', 'Reefs & wrecks'],
@@ -299,7 +299,7 @@ const en = {
 
   contact: {
     title: 'Contact & Booking',
-    description: 'Ask about dates and full-charter prices for M/Y VIP Brina: dive clubs, agencies and groups of up to 20 guests.',
+    description: 'Ask about dates and full-charter prices for VIP Brina: dive clubs, agencies and groups of up to 20 guests.',
     eyebrow: 'Contact & booking',
     heading: 'Tell us about <span class="accent">your group</span>',
     lead: "VIP Brina books as a full charter, for dive clubs, agencies and groups of friends of up to 20. Send your week and group size and we'll come back with availability and a quote.",
@@ -322,7 +322,7 @@ const en = {
     privacyDescription: 'Privacy policy for the VIP Brina Liveaboard website.',
     privacyText: 'Placeholder. The final privacy policy will be published here before launch.',
     termsTitle: 'Booking terms',
-    termsDescription: 'Booking terms and cancellation policy for M/Y VIP Brina charters.',
+    termsDescription: 'Booking terms and cancellation policy for VIP Brina charters.',
     termsText: 'Placeholder. Deposit, cancellation and diving requirements will be published here before launch.',
   },
 };
