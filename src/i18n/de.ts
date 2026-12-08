@@ -9,13 +9,13 @@ const de: Dict = {
   meta: {
     tagline: 'Tauchen im Roten Meer ab Sharm el Sheikh',
     description:
-      'M/Y Brina 1 ist ein 31-m-Tauchsafarischiff für bis zu 20 Taucher auf der Classic-North-Route im Roten Meer ab Sharm el Sheikh: Ras Mohammed, Thistlegorm, Tiran und Abu Nuhas.',
+      'M/Y VIP Brina ist ein 31-m-Tauchsafarischiff für bis zu 20 Taucher auf der Classic-North-Route im Roten Meer ab Sharm el Sheikh: Ras Mohammed, Thistlegorm, Tiran und Abu Nuhas.',
   },
 
   nav: { boat: 'Das Schiff', itinerary: 'Route', schedule: 'Termine & Preise', contact: 'Kontakt' },
 
   header: {
-    home: 'Brina Liveaboard, Startseite',
+    home: 'VIP Brina Liveaboard, Startseite',
     checkDates: 'Termine prüfen',
     menu: 'Menü',
     language: 'Sprache',
@@ -36,12 +36,12 @@ const de: Dict = {
 
   wa: {
     fab: 'Schreib uns auf WhatsApp',
-    hello: 'Hallo Brina 1! Ich möchte nach freien Terminen fragen.',
-    nextSeason: 'Hallo! Könnt ihr mir die Termine und Preise der nächsten Saison für Brina 1 schicken?',
-    week: (date: string) => `Hallo! Ist Brina 1 in der Woche ab ${date} frei?`,
-    quote: 'Hallo! Könnt ihr mir ein Charterangebot für Brina 1 schicken?',
-    boatQuote: 'Hallo! Ich hätte gern ein Angebot für einen Brina-1-Charter.',
-    planNorth: 'Hallo! Ich möchte eine Classic-North-Tour auf Brina 1 planen.',
+    hello: 'Hallo VIP Brina! Ich möchte nach freien Terminen fragen.',
+    nextSeason: 'Hallo! Könnt ihr mir die Termine und Preise der nächsten Saison für VIP Brina schicken?',
+    week: (date: string) => `Hallo! Ist VIP Brina in der Woche ab ${date} frei?`,
+    quote: 'Hallo! Könnt ihr mir ein Charterangebot für VIP Brina schicken?',
+    boatQuote: 'Hallo! Ich hätte gern ein Angebot für einen VIP-Brina-Charter.',
+    planNorth: 'Hallo! Ich möchte eine Classic-North-Tour auf VIP Brina planen.',
   },
 
   gallery: { viewer: 'Fotoansicht', close: 'Schließen', prev: 'Vorheriges Foto', next: 'Nächstes Foto' },
@@ -91,8 +91,8 @@ const de: Dict = {
   },
 
   home: {
-    heroAlt: 'M/Y Brina 1 längsseits auf tiefblauem Wasser',
-    h1: 'Brina 1, Tauchsafari im Roten Meer ab Sharm el Sheikh',
+    heroAlt: 'M/Y VIP Brina längsseits auf tiefblauem Wasser',
+    h1: 'VIP Brina, Tauchsafari im Roten Meer ab Sharm el Sheikh',
     est: 'Seit',
     line: 'Eine Woche auf der Classic North im Roten Meer, ab Sharm el Sheikh.',
     aside: 'Ras Mohammed, die Thistlegorm und die Wracks von Abu Nuhas. Sieben Nächte auf einer 31-m-Yacht mit Platz für 20 Taucher.',
@@ -107,13 +107,13 @@ const de: Dict = {
       { unit: '', label: 'Kabinen, alle mit Bad' },
       { unit: '/Tag', label: 'Tauchgänge, plus Nachttauchgang' },
     ],
-    figAlt: 'Brina 1 vertäut in klarem türkisfarbenem Wasser',
-    figCaption: 'Abb. 01 · M/Y Brina 1 am Steg',
+    figAlt: 'VIP Brina vertäut in klarem türkisfarbenem Wasser',
+    figCaption: 'Abb. 01 · M/Y VIP Brina am Steg',
     onboard: 'An Bord',
     onboardTitle: 'Gebaut für Gruppen, die das Schiff <span class="accent">für sich</span> wollen.',
     onboardLead:
       'Ein renovierter Salon, zwei Sonnendecks, zehn Kabinen mit Bad und ein Tauchdeck, auf dem drei Tauchgänge am Tag nie in Hektik ausarten.',
-    saloonAlt: 'Der renovierte Salon an Bord der Brina 1',
+    saloonAlt: 'Der renovierte Salon an Bord der VIP Brina',
     saloonCap: 'Salon · renoviert 2022',
     cabinAlt: 'Renovierte Doppelkabine mit Holzvertäfelung',
     cabinCap: 'Doppelkabine',
@@ -152,7 +152,7 @@ const de: Dict = {
   },
 
   instagram: [
-    { alt: 'Brina 1 in Fahrt, von vorn gesehen', caption: 'Zuhause für eine Woche' },
+    { alt: 'VIP Brina in Fahrt, von vorn gesehen', caption: 'Zuhause für eine Woche' },
     { alt: 'Taucher beim Anrödeln auf dem Tauchdeck', caption: 'Tauchdeck, 06:30' },
     { alt: 'Fahnenbarsche über einem Korallenriff', caption: 'Straße von Tiran' },
     { alt: 'Bug der SS Thistlegorm', caption: 'SS Thistlegorm' },
@@ -163,8 +163,8 @@ const de: Dict = {
   boat: {
     title: 'Das Schiff',
     description:
-      'M/Y Brina 1: 31-m-Tauchsafarischiff aus Holz mit 10 Kabinen mit Bad für 20 Gäste, Nitrox, zwei RIB-Beibooten und renoviertem Salon. Technische Daten, Kabinen und Decksplan.',
-    heroAlt: 'Brina 1 in Fahrt, von vorn gesehen',
+      'M/Y VIP Brina: 31-m-Tauchsafarischiff aus Holz mit 10 Kabinen mit Bad für 20 Gäste, Nitrox, zwei RIB-Beibooten und renoviertem Salon. Technische Daten, Kabinen und Decksplan.',
+    heroAlt: 'VIP Brina in Fahrt, von vorn gesehen',
     heroTitle: 'Das <em class="accent">Schiff</em>',
     lead: '31 Meter, zehn Kabinen mit Bad, zwanzig Gäste. Bequem, gepflegt und rund ums Tauchen eingerichtet.',
     meta: ['LüA 31 m', '10 Kabinen', 'Nitrox an Bord', '2 RIB-Beiboote', 'Refit 2021–22'],
@@ -190,15 +190,15 @@ const de: Dict = {
       { deck: 'Oberdeck', name: 'Suiten 9–10', beds: '2 × Doppelbett', note: 'Suiten mit Meerblick' },
     ],
     amenities: ['Eigenes Bad mit Dusche und WC', 'Einzeln regelbare Klimaanlage', 'Minibar', 'Handtücher inklusive'],
-    planAlt: 'Decksplan der Brina 1: Unterdeck, Hauptdeck, Oberdeck und Sonnendeck',
+    planAlt: 'Decksplan der VIP Brina: Unterdeck, Hauptdeck, Oberdeck und Sonnendeck',
     planCaption: 'Abb. 02 · Decksplan. Zum Vergrößern antippen',
     galleryEyebrow: 'Galerie',
     galleryTitle: 'Schau dich um',
     galleryAlts: [
-      'Brina 1 längsseits auf tiefblauem Wasser',
-      'Brina 1 vertäut in klarem türkisfarbenem Wasser',
-      'Brina 1 vor Anker in türkisfarbenem Wasser',
-      'Brina 1 im Hafen an einem bewölkten Tag',
+      'VIP Brina längsseits auf tiefblauem Wasser',
+      'VIP Brina vertäut in klarem türkisfarbenem Wasser',
+      'VIP Brina vor Anker in türkisfarbenem Wasser',
+      'VIP Brina im Hafen an einem bewölkten Tag',
       'Renovierter Salon mit Sofas und Esstischen',
       'Kaffee- und Teestation im Salon',
       'Gepolsterte Lounge am Bug',
@@ -272,7 +272,7 @@ const de: Dict = {
   itineraryPage: {
     title: 'Route Classic North',
     description:
-      'Classic-North-Tauchsafari ab Sharm el Sheikh: Ras Mohammed, SS Thistlegorm, Straße von Tiran und die Wracks von Abu Nuhas, an Bord der M/Y Brina 1.',
+      'Classic-North-Tauchsafari ab Sharm el Sheikh: Ras Mohammed, SS Thistlegorm, Straße von Tiran und die Wracks von Abu Nuhas, an Bord der M/Y VIP Brina.',
     heroAlt: 'Korallenriff mit Schwärmen von Fahnenbarschen im nördlichen Roten Meer',
     heroTitle: 'Die <em class="accent">Classic North</em>',
     meta: ['7 Nächte', 'Bis zu 3 Tauchgänge am Tag', '5 Gebiete', 'Riffe & Wracks'],
@@ -280,8 +280,8 @@ const de: Dict = {
       'Türkisfarbene Lagune im Nationalpark Ras Mohammed',
       'Bug des Wracks der SS Thistlegorm',
       'Korallenriff mit Schwärmen von Fahnenbarschen',
-      'Taucher beim Anrödeln auf dem Tauchdeck der Brina 1',
-      'Küste des Sinai vom Deck der Brina 1',
+      'Taucher beim Anrödeln auf dem Tauchdeck der VIP Brina',
+      'Küste des Sinai vom Deck der VIP Brina',
     ],
     planWeek: 'Deine Woche planen',
   },
@@ -289,10 +289,10 @@ const de: Dict = {
   schedule: {
     title: 'Termine & Preise',
     description:
-      'Abfahrtstermine und freie Wochen der Brina 1. Wöchentliche Abfahrten samstags ab Sharm el Sheikh, Vollcharter für bis zu 20 Gäste.',
+      'Abfahrtstermine und freie Wochen der VIP Brina. Wöchentliche Abfahrten samstags ab Sharm el Sheikh, Vollcharter für bis zu 20 Gäste.',
     eyebrow: 'Jeden Samstag · Sharm el Sheikh',
     heading: 'Termine & <span class="accent">Verfügbarkeit</span>',
-    lead: 'Brina 1 fährt als Vollcharter für Gruppen bis 20 Personen: Tauchclubs, Agenturen und Freunde. Eine Woche „reserviert“ ist von einer anderen Gruppe optioniert und kann noch frei werden.',
+    lead: 'VIP Brina fährt als Vollcharter für Gruppen bis 20 Personen: Tauchclubs, Agenturen und Freunde. Eine Woche „reserviert“ ist von einer anderen Gruppe optioniert und kann noch frei werden.',
     pricesEyebrow: 'Preise',
     pricesTitle: 'Ein Preis für das ganze Schiff',
     pricesLead: 'Der Charterpreis hängt von der Saison und der Größe eurer Gruppe ab. Schickt uns eure Termine und wir senden ein Angebot.',
@@ -311,10 +311,10 @@ const de: Dict = {
 
   contact: {
     title: 'Kontakt & Buchung',
-    description: 'Frag nach Terminen und Vollcharter-Preisen für M/Y Brina 1: Tauchclubs, Agenturen und Gruppen bis 20 Gäste.',
+    description: 'Frag nach Terminen und Vollcharter-Preisen für M/Y VIP Brina: Tauchclubs, Agenturen und Gruppen bis 20 Gäste.',
     eyebrow: 'Kontakt & Buchung',
     heading: 'Erzähl uns von <span class="accent">deiner Gruppe</span>',
-    lead: 'Brina 1 wird als Vollcharter gebucht, für Tauchclubs, Agenturen und Freundesgruppen bis 20 Personen. Schick uns Woche und Gruppengröße, und wir melden uns mit freien Terminen und einem Angebot.',
+    lead: 'VIP Brina wird als Vollcharter gebucht, für Tauchclubs, Agenturen und Freundesgruppen bis 20 Personen. Schick uns Woche und Gruppengröße, und wir melden uns mit freien Terminen und einem Angebot.',
     whatToSend: 'Was wir brauchen',
     tips: [
       'Die gewünschte Woche. Jede Tour startet samstags in Sharm el Sheikh.',
@@ -325,16 +325,16 @@ const de: Dict = {
     email: 'E-Mail',
     phone: 'Telefon',
     instagramValue: (handle: string) => `DM an ${handle}`,
-    facebookValue: 'Schreib der Brina-Seite',
+    facebookValue: 'Schreib der VIP-Brina-Seite',
   },
 
   legal: {
     eyebrow: 'Rechtliches',
     privacyTitle: 'Datenschutz\u00ADerklärung',
-    privacyDescription: 'Datenschutzerklärung der Website Brina Liveaboard.',
+    privacyDescription: 'Datenschutzerklärung der Website VIP Brina Liveaboard.',
     privacyText: 'Platzhalter. Die endgültige Datenschutzerklärung wird hier vor dem Start veröffentlicht.',
     termsTitle: 'Buchungs\u00ADbedingungen',
-    termsDescription: 'Buchungs- und Stornobedingungen für Charter der M/Y Brina 1.',
+    termsDescription: 'Buchungs- und Stornobedingungen für Charter der M/Y VIP Brina.',
     termsText: 'Platzhalter. Anzahlung, Stornierung und Tauchvoraussetzungen werden hier vor dem Start veröffentlicht.',
   },
 };

@@ -73,8 +73,8 @@ const specs = [31, 20, 10, 3].map((count, i) => ({ count, ...h.specs[i] }));
     <div class="container hero__body">
       <h1 class="hero__name">
         <span class="hero__letters" aria-hidden="true">
-          {'Brina'.split('').map((c, i) => <span style={`--d: ${i}`}>{c}</span>)}
-          <span class="hero__one" style="--d: 5">1</span>
+          <span class="hero__vip" style="--d: 0">VIP</span>
+          {'Brina'.split('').map((c, i) => <span style={`--d: ${i + 1}`}>{c}</span>)}
         </span>
         <span class="visually-hidden">{h.h1}</span>
       </h1>
@@ -274,13 +274,13 @@ const specs = [31, 20, 10, 3].map((count, i) => ({ count, ...h.specs[i] }));
   .hero__name { grid-column: 1 / -1; font-size: var(--fs-mega); font-weight: 800; line-height: 0.78; letter-spacing: -0.065em; margin-left: -0.05em; }
   .hero__letters { display: inline-flex; align-items: flex-start; }
   .hero__letters > span { display: inline-block; }
-  .hero__letters > .hero__one {
+  .hero__letters > .hero__vip {
     display: inline-grid;
     place-items: center;
-    font-size: 0.4em;
-    width: 1.15em;
-    height: 1.15em;
-    margin: 0.12em 0 0 0.14em;
+    font-size: 0.3em;
+    height: 1.5em;
+    padding-inline: 0.32em;
+    margin: 0.16em 0.4em 0 0;
     letter-spacing: 0;
     line-height: 1;
     background: var(--dolphin);

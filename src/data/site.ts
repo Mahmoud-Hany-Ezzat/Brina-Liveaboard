@@ -4,7 +4,7 @@ import { lurl } from '../lib/url';
 // Words that change with the language live in src/i18n/.
 
 export const site = {
-  name: 'Brina Liveaboard',
+  name: 'VIP Brina Liveaboard',
   company: 'Elwasseem Red Sea Liveaboards',
   url: 'https://liveaboard-brina1-redsea.com',
   founded: 1998,

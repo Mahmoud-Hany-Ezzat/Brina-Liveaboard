@@ -1,6 +1,6 @@
-# M/Y Brina 1 website
+# M/Y VIP Brina website
 
-Website for **M/Y Brina 1**, a 31 m liveaboard dive yacht based in Sharm el Sheikh and run by
+Website for **M/Y VIP Brina**, a 31 m liveaboard dive yacht based in Sharm el Sheikh and run by
 Elwasseem Red Sea Liveaboards since 1998. The boat sails the Red Sea's Classic North every Saturday:
 Ras Mohammed, the SS Thistlegorm, the Straits of Tiran and the Abu Nuhas wrecks.
 

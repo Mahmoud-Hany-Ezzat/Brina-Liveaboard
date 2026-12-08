@@ -9,13 +9,13 @@ const it: Dict = {
   meta: {
     tagline: 'Immersioni nel Mar Rosso da Sharm el Sheikh',
     description:
-      "M/Y Brina 1 è una crociera subacquea di 31 m per un massimo di 20 sub, sul Classic North del Mar Rosso da Sharm el Sheikh: Ras Mohammed, Thistlegorm, Tiran e Abu Nuhas.",
+      "M/Y VIP Brina è una crociera subacquea di 31 m per un massimo di 20 sub, sul Classic North del Mar Rosso da Sharm el Sheikh: Ras Mohammed, Thistlegorm, Tiran e Abu Nuhas.",
   },
 
   nav: { boat: 'La barca', itinerary: 'Itinerario', schedule: 'Date e prezzi', contact: 'Contatti' },
 
   header: {
-    home: 'Brina Liveaboard, home',
+    home: 'VIP Brina Liveaboard, home',
     checkDates: 'Verifica le date',
     menu: 'Menu',
     language: 'Lingua',
@@ -36,12 +36,12 @@ const it: Dict = {
 
   wa: {
     fab: 'Scrivici su WhatsApp',
-    hello: 'Ciao Brina 1! Vorrei informazioni sulla disponibilità.',
-    nextSeason: 'Ciao! Potete inviarmi le date e i prezzi della prossima stagione di Brina 1?',
-    week: (date: string) => `Ciao! Brina 1 è disponibile per la settimana del ${date}?`,
-    quote: 'Ciao! Potete inviarmi un preventivo per il noleggio di Brina 1?',
-    boatQuote: 'Ciao! Vorrei un preventivo per il noleggio di Brina 1.',
-    planNorth: 'Ciao! Vorrei organizzare una crociera Classic North su Brina 1.',
+    hello: 'Ciao VIP Brina! Vorrei informazioni sulla disponibilità.',
+    nextSeason: 'Ciao! Potete inviarmi le date e i prezzi della prossima stagione di VIP Brina?',
+    week: (date: string) => `Ciao! VIP Brina è disponibile per la settimana del ${date}?`,
+    quote: 'Ciao! Potete inviarmi un preventivo per il noleggio di VIP Brina?',
+    boatQuote: 'Ciao! Vorrei un preventivo per il noleggio di VIP Brina.',
+    planNorth: 'Ciao! Vorrei organizzare una crociera Classic North su VIP Brina.',
   },
 
   gallery: { viewer: 'Visualizzatore foto', close: 'Chiudi', prev: 'Foto precedente', next: 'Foto successiva' },
@@ -91,8 +91,8 @@ const it: Dict = {
   },
 
   home: {
-    heroAlt: "M/Y Brina 1 di fianco sull'acqua blu profondo",
-    h1: 'Brina 1, crociera subacquea nel Mar Rosso da Sharm el Sheikh',
+    heroAlt: "M/Y VIP Brina di fianco sull'acqua blu profondo",
+    h1: 'VIP Brina, crociera subacquea nel Mar Rosso da Sharm el Sheikh',
     est: 'Dal',
     line: 'Una settimana sul Classic North del Mar Rosso, partendo da Sharm el Sheikh.',
     aside: "Ras Mohammed, la Thistlegorm e i relitti di Abu Nuhas. Sette notti su uno yacht di 31 m con posto per 20 sub.",
@@ -107,13 +107,13 @@ const it: Dict = {
       { unit: '', label: 'Cabine, tutte con bagno' },
       { unit: '/giorno', label: 'Immersioni, più una notturna' },
     ],
-    figAlt: "Brina 1 ormeggiata nell'acqua turchese",
-    figCaption: 'Fig. 01 · M/Y Brina 1 in banchina',
+    figAlt: "VIP Brina ormeggiata nell'acqua turchese",
+    figCaption: 'Fig. 01 · M/Y VIP Brina in banchina',
     onboard: 'A bordo',
     onboardTitle: 'Pensata per i gruppi che vogliono la barca <span class="accent">tutta per sé</span>.',
     onboardLead:
       'Un salone rinnovato, due ponti sole, dieci cabine con bagno e un ponte immersioni organizzato perché tre immersioni al giorno non siano mai una corsa.',
-    saloonAlt: 'Il salone rinnovato a bordo di Brina 1',
+    saloonAlt: 'Il salone rinnovato a bordo di VIP Brina',
     saloonCap: 'Salone · rinnovato nel 2022',
     cabinAlt: 'Cabina matrimoniale rinnovata con pannelli in legno',
     cabinCap: 'Cabina matrimoniale',
@@ -152,7 +152,7 @@ const it: Dict = {
   },
 
   instagram: [
-    { alt: 'Brina 1 in navigazione, vista di prua', caption: 'Casa per una settimana' },
+    { alt: 'VIP Brina in navigazione, vista di prua', caption: 'Casa per una settimana' },
     { alt: 'Sub che si preparano sul ponte immersioni', caption: 'Ponte immersioni, 06:30' },
     { alt: 'Anthias su una barriera corallina', caption: 'Stretto di Tiran' },
     { alt: 'Prua della SS Thistlegorm', caption: 'SS Thistlegorm' },
@@ -163,8 +163,8 @@ const it: Dict = {
   boat: {
     title: 'La barca',
     description:
-      'M/Y Brina 1: crociera subacquea in legno di 31 m con 10 cabine con bagno per 20 ospiti, Nitrox, due tender RIB e salone rinnovato. Scheda tecnica, cabine e piano dei ponti.',
-    heroAlt: 'Brina 1 in navigazione, vista di prua',
+      'M/Y VIP Brina: crociera subacquea in legno di 31 m con 10 cabine con bagno per 20 ospiti, Nitrox, due tender RIB e salone rinnovato. Scheda tecnica, cabine e piano dei ponti.',
+    heroAlt: 'VIP Brina in navigazione, vista di prua',
     heroTitle: 'La <em class="accent">barca</em>',
     lead: '31 metri, dieci cabine con bagno, venti ospiti. Comoda, ben tenuta e pensata attorno alle immersioni.',
     meta: ['LFT 31 m', '10 cabine', 'Nitrox a bordo', '2 tender RIB', 'Refit 2021–22'],
@@ -190,15 +190,15 @@ const it: Dict = {
       { deck: 'Ponte superiore', name: 'Suite 9–10', beds: '2 × Matrimoniale', note: 'Suite vista mare' },
     ],
     amenities: ['Bagno privato con doccia e WC', 'Aria condizionata regolabile in ogni cabina', 'Minibar', 'Asciugamani forniti'],
-    planAlt: 'Piano dei ponti di Brina 1: ponte inferiore, principale, superiore e ponte sole',
+    planAlt: 'Piano dei ponti di VIP Brina: ponte inferiore, principale, superiore e ponte sole',
     planCaption: 'Fig. 02 · Piano dei ponti. Tocca per ingrandire',
     galleryEyebrow: 'Galleria',
     galleryTitle: 'Dai uno sguardo',
     galleryAlts: [
-      "Brina 1 di fianco sull'acqua blu profondo",
-      "Brina 1 ormeggiata nell'acqua turchese",
-      "Brina 1 all'ancora nell'acqua turchese",
-      'Brina 1 in porto in una giornata nuvolosa',
+      "VIP Brina di fianco sull'acqua blu profondo",
+      "VIP Brina ormeggiata nell'acqua turchese",
+      "VIP Brina all'ancora nell'acqua turchese",
+      'VIP Brina in porto in una giornata nuvolosa',
       'Salone rinnovato con divani e tavoli da pranzo',
       'Angolo caffè e tè nel salone',
       'Zona relax con cuscini a prua',
@@ -272,7 +272,7 @@ const it: Dict = {
   itineraryPage: {
     title: 'Itinerario Classic North',
     description:
-      'Crociera subacquea Classic North da Sharm el Sheikh: Ras Mohammed, SS Thistlegorm, Stretto di Tiran e i relitti di Abu Nuhas, a bordo di M/Y Brina 1.',
+      'Crociera subacquea Classic North da Sharm el Sheikh: Ras Mohammed, SS Thistlegorm, Stretto di Tiran e i relitti di Abu Nuhas, a bordo di M/Y VIP Brina.',
     heroAlt: 'Barriera corallina con banchi di anthias nel Mar Rosso settentrionale',
     heroTitle: 'Il <em class="accent">Classic North</em>',
     meta: ['7 notti', 'Fino a 3 immersioni al giorno', '5 zone', 'Reef e relitti'],
@@ -280,8 +280,8 @@ const it: Dict = {
       'Laguna turchese nel Parco Nazionale di Ras Mohammed',
       'Prua del relitto della SS Thistlegorm',
       'Barriera corallina con banchi di anthias',
-      'Sub che si preparano sul ponte immersioni di Brina 1',
-      'Costa del Sinai vista dal ponte di Brina 1',
+      'Sub che si preparano sul ponte immersioni di VIP Brina',
+      'Costa del Sinai vista dal ponte di VIP Brina',
     ],
     planWeek: 'Organizza la tua settimana',
   },
@@ -289,10 +289,10 @@ const it: Dict = {
   schedule: {
     title: 'Date e prezzi',
     description:
-      'Date di partenza e disponibilità di Brina 1. Partenze ogni sabato da Sharm el Sheikh, noleggio esclusivo fino a 20 ospiti.',
+      'Date di partenza e disponibilità di VIP Brina. Partenze ogni sabato da Sharm el Sheikh, noleggio esclusivo fino a 20 ospiti.',
     eyebrow: 'Ogni sabato · Sharm el Sheikh',
     heading: 'Date e <span class="accent">disponibilità</span>',
-    lead: 'Brina 1 naviga solo a noleggio esclusivo per gruppi fino a 20 persone: diving club, agenzie e amici. Una settimana "in opzione" è riservata da un altro gruppo e potrebbe ancora liberarsi.',
+    lead: 'VIP Brina naviga solo a noleggio esclusivo per gruppi fino a 20 persone: diving club, agenzie e amici. Una settimana "in opzione" è riservata da un altro gruppo e potrebbe ancora liberarsi.',
     pricesEyebrow: 'Prezzi',
     pricesTitle: 'Un solo prezzo per tutta la barca',
     pricesLead: 'Il prezzo del noleggio dipende dalla stagione e dalla dimensione del gruppo. Inviaci le date e ti mandiamo un preventivo.',
@@ -311,10 +311,10 @@ const it: Dict = {
 
   contact: {
     title: 'Contatti e prenotazioni',
-    description: 'Chiedi date e prezzi del noleggio esclusivo di M/Y Brina 1: diving club, agenzie e gruppi fino a 20 ospiti.',
+    description: 'Chiedi date e prezzi del noleggio esclusivo di M/Y VIP Brina: diving club, agenzie e gruppi fino a 20 ospiti.',
     eyebrow: 'Contatti e prenotazioni',
     heading: 'Parlaci del <span class="accent">tuo gruppo</span>',
-    lead: 'Brina 1 si prenota a noleggio esclusivo, per diving club, agenzie e gruppi di amici fino a 20 persone. Indicaci settimana e numero di persone e ti risponderemo con disponibilità e preventivo.',
+    lead: 'VIP Brina si prenota a noleggio esclusivo, per diving club, agenzie e gruppi di amici fino a 20 persone. Indicaci settimana e numero di persone e ti risponderemo con disponibilità e preventivo.',
     whatToSend: 'Cosa inviarci',
     tips: [
       'La settimana che preferite. Ogni crociera parte da Sharm el Sheikh di sabato.',
@@ -325,16 +325,16 @@ const it: Dict = {
     email: 'Email',
     phone: 'Telefono',
     instagramValue: (handle: string) => `Scrivi a ${handle}`,
-    facebookValue: 'Scrivi alla pagina Brina',
+    facebookValue: 'Scrivi alla pagina VIP Brina',
   },
 
   legal: {
     eyebrow: 'Note legali',
     privacyTitle: 'Informativa sulla privacy',
-    privacyDescription: 'Informativa sulla privacy del sito Brina Liveaboard.',
+    privacyDescription: 'Informativa sulla privacy del sito VIP Brina Liveaboard.',
     privacyText: "Testo provvisorio. L'informativa definitiva sarà pubblicata qui prima del lancio.",
     termsTitle: 'Condizioni di prenotazione',
-    termsDescription: 'Condizioni di prenotazione e di cancellazione per i noleggi di M/Y Brina 1.',
+    termsDescription: 'Condizioni di prenotazione e di cancellazione per i noleggi di M/Y VIP Brina.',
     termsText: 'Testo provvisorio. Acconto, cancellazione e requisiti per le immersioni saranno pubblicati qui prima del lancio.',
   },
 };

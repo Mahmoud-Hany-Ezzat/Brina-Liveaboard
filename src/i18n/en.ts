@@ -8,12 +8,12 @@ const en = {
   meta: {
     tagline: 'Red Sea diving from Sharm el Sheikh',
     description:
-      'M/Y Brina 1 is a 31 m liveaboard for up to 20 divers, sailing the Classic North of the Red Sea from Sharm el Sheikh: Ras Mohammed, Thistlegorm, Tiran and Abu Nuhas.',
+      'M/Y VIP Brina is a 31 m liveaboard for up to 20 divers, sailing the Classic North of the Red Sea from Sharm el Sheikh: Ras Mohammed, Thistlegorm, Tiran and Abu Nuhas.',
   },
 
   nav: { boat: 'The Boat', itinerary: 'Itinerary', schedule: 'Dates & Prices', contact: 'Contact' },
 
-  header: { home: 'Brina Liveaboard, home', checkDates: 'Check dates', menu: 'Menu', language: 'Language', main: 'Main', skip: 'Skip to content', depth: 'Depth' },
+  header: { home: 'VIP Brina Liveaboard, home', checkDates: 'Check dates', menu: 'Menu', language: 'Language', main: 'Main', skip: 'Skip to content', depth: 'Depth' },
 
   footer: {
     homePort: 'Home port Sharm el Sheikh',
@@ -26,12 +26,12 @@ const en = {
 
   wa: {
     fab: 'Chat with us on WhatsApp',
-    hello: 'Hello Brina 1! I would like to ask about availability.',
-    nextSeason: 'Hello! Could you send me the next season dates and prices for Brina 1?',
-    week: (date: string) => `Hello! Is Brina 1 available for the week of ${date}?`,
-    quote: 'Hello! Could you send me a charter quote for Brina 1?',
-    boatQuote: 'Hello! I would like a quote for a Brina 1 charter.',
-    planNorth: 'Hello! I would like to plan a Classic North trip on Brina 1.',
+    hello: 'Hello VIP Brina! I would like to ask about availability.',
+    nextSeason: 'Hello! Could you send me the next season dates and prices for VIP Brina?',
+    week: (date: string) => `Hello! Is VIP Brina available for the week of ${date}?`,
+    quote: 'Hello! Could you send me a charter quote for VIP Brina?',
+    boatQuote: 'Hello! I would like a quote for a VIP Brina charter.',
+    planNorth: 'Hello! I would like to plan a Classic North trip on VIP Brina.',
   },
 
   gallery: { viewer: 'Photo viewer', close: 'Close', prev: 'Previous photo', next: 'Next photo' },
@@ -80,8 +80,8 @@ const en = {
   },
 
   home: {
-    heroAlt: 'M/Y Brina 1 broadside on deep blue water',
-    h1: 'Brina 1, Red Sea liveaboard from Sharm el Sheikh',
+    heroAlt: 'M/Y VIP Brina broadside on deep blue water',
+    h1: 'VIP Brina, Red Sea liveaboard from Sharm el Sheikh',
     est: 'Est.',
     line: "A week on the Red Sea's Classic North, out of Sharm el Sheikh.",
     aside: 'Ras Mohammed, the Thistlegorm and the Abu Nuhas wrecks. Seven nights on a 31 m yacht with room for 20 divers.',
@@ -96,13 +96,13 @@ const en = {
       { unit: '', label: 'Cabins, all en-suite' },
       { unit: '/day', label: 'Dives, plus a night dive' },
     ],
-    figAlt: 'Brina 1 moored in clear turquoise water',
-    figCaption: 'Fig. 01 · M/Y Brina 1 alongside',
+    figAlt: 'VIP Brina moored in clear turquoise water',
+    figCaption: 'Fig. 01 · M/Y VIP Brina alongside',
     onboard: 'On board',
     onboardTitle: 'Built for groups who want the boat to <span class="accent">themselves</span>.',
     onboardLead:
       'A refitted saloon, two sun decks, ten en-suite cabins and a dive deck laid out so three dives a day never feel like a rush.',
-    saloonAlt: 'The refitted saloon aboard Brina 1',
+    saloonAlt: 'The refitted saloon aboard VIP Brina',
     saloonCap: 'Saloon · refitted 2022',
     cabinAlt: 'Refitted double cabin with wood panelling',
     cabinCap: 'Double cabin',
@@ -140,7 +140,7 @@ const en = {
   },
 
   instagram: [
-    { alt: 'Brina 1 under way, seen head-on', caption: 'Home for the week' },
+    { alt: 'VIP Brina under way, seen head-on', caption: 'Home for the week' },
     { alt: 'Divers kitting up on the dive deck', caption: 'Dive deck, 06:30' },
     { alt: 'Anthias over a coral reef', caption: 'Straits of Tiran' },
     { alt: 'Bow of the SS Thistlegorm', caption: 'SS Thistlegorm' },
@@ -151,8 +151,8 @@ const en = {
   boat: {
     title: 'The Boat',
     description:
-      'M/Y Brina 1: 31 m wooden liveaboard with 10 en-suite cabins for 20 guests, Nitrox, two RIB tenders and a refitted saloon. Full specs, cabins and deck plan.',
-    heroAlt: 'Brina 1 under way, seen head-on',
+      'M/Y VIP Brina: 31 m wooden liveaboard with 10 en-suite cabins for 20 guests, Nitrox, two RIB tenders and a refitted saloon. Full specs, cabins and deck plan.',
+    heroAlt: 'VIP Brina under way, seen head-on',
     heroTitle: 'The <em class="accent">boat</em>',
     lead: '31 metres, ten en-suite cabins, twenty guests. Comfortable, well kept, and laid out around the diving.',
     meta: ['LOA 31 m', '10 cabins', 'Nitrox on board', '2 RIB tenders', 'Refit 2021–22'],
@@ -178,15 +178,15 @@ const en = {
       { deck: 'Upper deck', name: 'Suites 9–10', beds: '2 × Double', note: 'Sea-view suites' },
     ],
     amenities: ['Private bathroom with shower and WC', 'Individually controlled air conditioning', 'Minibar', 'Towels provided'],
-    planAlt: 'Deck plan of Brina 1: lower, main, upper and sun deck',
+    planAlt: 'Deck plan of VIP Brina: lower, main, upper and sun deck',
     planCaption: 'Fig. 02 · Deck plan. Tap to enlarge',
     galleryEyebrow: 'Gallery',
     galleryTitle: 'Take a look around',
     galleryAlts: [
-      'Brina 1 broadside on deep blue water',
-      'Brina 1 moored in clear turquoise water',
-      'Brina 1 at anchor in turquoise water',
-      'Brina 1 in harbour on an overcast day',
+      'VIP Brina broadside on deep blue water',
+      'VIP Brina moored in clear turquoise water',
+      'VIP Brina at anchor in turquoise water',
+      'VIP Brina in harbour on an overcast day',
       'Refitted saloon with sofas and dining tables',
       'Coffee and tea station in the saloon',
       'Cushioned lounge on the bow',
@@ -260,7 +260,7 @@ const en = {
   itineraryPage: {
     title: 'Classic North Itinerary',
     description:
-      'Classic North liveaboard from Sharm el Sheikh: Ras Mohammed, SS Thistlegorm, Straits of Tiran and the Abu Nuhas wrecks, aboard M/Y Brina 1.',
+      'Classic North liveaboard from Sharm el Sheikh: Ras Mohammed, SS Thistlegorm, Straits of Tiran and the Abu Nuhas wrecks, aboard M/Y VIP Brina.',
     heroAlt: 'Coral reef with schools of anthias in the northern Red Sea',
     heroTitle: 'The <em class="accent">Classic North</em>',
     meta: ['7 nights', 'Up to 3 dives a day', '5 areas', 'Reefs & wrecks'],
@@ -268,8 +268,8 @@ const en = {
       'Turquoise lagoon at Ras Mohammed National Park',
       'Bow of the SS Thistlegorm wreck',
       'Coral reef with schools of anthias',
-      'Divers kitting up on the dive deck of Brina 1',
-      'Sinai coastline seen from the deck of Brina 1',
+      'Divers kitting up on the dive deck of VIP Brina',
+      'Sinai coastline seen from the deck of VIP Brina',
     ],
     planWeek: 'Plan your week',
   },
@@ -277,10 +277,10 @@ const en = {
   schedule: {
     title: 'Dates & Prices',
     description:
-      'Brina 1 departure dates and availability. Weekly Saturday departures from Sharm el Sheikh, full charter for up to 20 guests.',
+      'VIP Brina departure dates and availability. Weekly Saturday departures from Sharm el Sheikh, full charter for up to 20 guests.',
     eyebrow: 'Every Saturday · Sharm el Sheikh',
     heading: 'Dates & <span class="accent">availability</span>',
-    lead: 'Brina 1 sails as a full charter for groups of up to 20: dive clubs, agencies and friends. A week marked "on hold" is optioned by another group and may still come free.',
+    lead: 'VIP Brina sails as a full charter for groups of up to 20: dive clubs, agencies and friends. A week marked "on hold" is optioned by another group and may still come free.',
     pricesEyebrow: 'Prices',
     pricesTitle: 'One price for the whole boat',
     pricesLead: "Charter prices depend on the season and the size of your group. Send us your dates and we'll send a quote.",
@@ -299,10 +299,10 @@ const en = {
 
   contact: {
     title: 'Contact & Booking',
-    description: 'Ask about dates and full-charter prices for M/Y Brina 1: dive clubs, agencies and groups of up to 20 guests.',
+    description: 'Ask about dates and full-charter prices for M/Y VIP Brina: dive clubs, agencies and groups of up to 20 guests.',
     eyebrow: 'Contact & booking',
     heading: 'Tell us about <span class="accent">your group</span>',
-    lead: "Brina 1 books as a full charter, for dive clubs, agencies and groups of friends of up to 20. Send your week and group size and we'll come back with availability and a quote.",
+    lead: "VIP Brina books as a full charter, for dive clubs, agencies and groups of friends of up to 20. Send your week and group size and we'll come back with availability and a quote.",
     whatToSend: 'What to send us',
     tips: [
       'The week you want. Every trip leaves Sharm el Sheikh on a Saturday.',
@@ -313,16 +313,16 @@ const en = {
     email: 'Email',
     phone: 'Phone',
     instagramValue: (handle: string) => `DM ${handle}`,
-    facebookValue: 'Message the Brina page',
+    facebookValue: 'Message the VIP Brina page',
   },
 
   legal: {
     eyebrow: 'Legal',
     privacyTitle: 'Privacy policy',
-    privacyDescription: 'Privacy policy for the Brina Liveaboard website.',
+    privacyDescription: 'Privacy policy for the VIP Brina Liveaboard website.',
     privacyText: 'Placeholder. The final privacy policy will be published here before launch.',
     termsTitle: 'Booking terms',
-    termsDescription: 'Booking terms and cancellation policy for M/Y Brina 1 charters.',
+    termsDescription: 'Booking terms and cancellation policy for M/Y VIP Brina charters.',
     termsText: 'Placeholder. Deposit, cancellation and diving requirements will be published here before launch.',
   },
 };

@@ -12,7 +12,9 @@ const { lang, t, l } = useLang(Astro.params);
   <Contours rings={16} seed={4} cx={0.15} cy={0.9} class="footer__contours" />
   <div class="container footer__grid">
     <div class="footer__intro">
-      <Image src={logoWhite} alt="VIP Brina Liveaboard, Sharm El Sheikh" class="footer__logo" width={200} densities={[1, 2]} />
+      <a href={l('/')} class="footer__home" aria-label={t.header.home}>
+        <Image src={logoWhite} alt="" class="footer__logo" width={200} densities={[1, 2]} />
+      </a>
       <p class="mono footer__coords">27°55′N · 34°20′E · {t.footer.homePort}</p>
       <p class="footer__pitch">{t.footer.pitch(site.company, site.founded)}</p>
     </div>
@@ -36,7 +38,7 @@ const { lang, t, l } = useLang(Astro.params);
     </div>
   </div>
 
-  <p class="footer__word" aria-hidden="true">Brina<span>1</span></p>
+  <p class="footer__word" aria-hidden="true"><span>VIP</span>Brina</p>
 
   <div class="container footer__legal">
     <p>© {year} {site.company}</p>
@@ -71,7 +73,8 @@ const { lang, t, l } = useLang(Astro.params);
     user-select: none;
     white-space: nowrap;
   }
-  .footer__word span { color: var(--dolphin); -webkit-text-stroke: 0; }
+  .footer__word span { color: var(--dolphin); -webkit-text-stroke: 0; font-size: 0.32em; vertical-align: 1.55em; margin-right: 0.25em; letter-spacing: -0.02em; }
+  .footer__home { display: inline-block; }
 
   .footer__legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); padding-block: var(--space-6); border-top: 1px solid var(--line-dark); color: #7f949e; font-family: var(--font-mono); font-size: 0.75rem; }
 </style>
