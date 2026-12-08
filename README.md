@@ -4,9 +4,6 @@ Website for **M/Y Brina 1**, a 31 m liveaboard dive yacht based in Sharm el Shei
 Elwasseem Red Sea Liveaboards since 1998. The boat sails the Red Sea's Classic North every Saturday:
 Ras Mohammed, the SS Thistlegorm, the Straits of Tiran and the Abu Nuhas wrecks.
 
-This replaces the old WordPress site at [liveaboard-brina1-redsea.com](https://liveaboard-brina1-redsea.com).
-It is a fully static site with no CMS and no server, and it ships about 2.5 KB of JavaScript.
-
 ## Stack
 
 - [Astro](https://astro.build) with static output
