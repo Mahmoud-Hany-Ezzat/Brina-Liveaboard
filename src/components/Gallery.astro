@@ -1,9 +1,11 @@
 ---
 // Responsive photo grid with a native <dialog> lightbox (~1 KB of JS).
 import { Image, getImage } from 'astro:assets';
+import { useLang } from '../i18n';
 
 interface Props { images: { src: ImageMetadata; alt: string }[]; id?: string }
 const { images, id = 'gallery' } = Astro.props;
+const g = useLang(Astro.params).t.gallery;
 const large = await Promise.all(images.map((i) => getImage({ src: i.src, width: 1600, format: 'webp', quality: 78 })));
 ---
 <div class="gallery" data-gallery={id} data-stagger>
@@ -13,11 +15,11 @@ const large = await Promise.all(images.map((i) => getImage({ src: i.src, width: 
     </a>
   ))}
 </div>
-<dialog class="lightbox" data-lightbox={id} aria-label="Photo viewer">
+<dialog class="lightbox" data-lightbox={id} aria-label={g.viewer}>
   <img alt="" />
-  <button class="lb-btn lb-close" aria-label="Close" data-act="close">×</button>
-  <button class="lb-btn lb-prev" aria-label="Previous photo" data-act="prev">‹</button>
-  <button class="lb-btn lb-next" aria-label="Next photo" data-act="next">›</button>
+  <button class="lb-btn lb-close" aria-label={g.close} data-act="close">×</button>
+  <button class="lb-btn lb-prev" aria-label={g.prev} data-act="prev">‹</button>
+  <button class="lb-btn lb-next" aria-label={g.next} data-act="next">›</button>
 </dialog>
 
 <script>

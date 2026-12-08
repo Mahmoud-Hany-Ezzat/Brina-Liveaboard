@@ -1,16 +1,14 @@
-import { url } from '../lib/url';
+import { lurl } from '../lib/url';
 
 // Global site settings. Fill the TODO values before launch.
+// Words that change with the language live in src/i18n/.
 
 export const site = {
   name: 'Brina Liveaboard',
   company: 'Elwasseem Red Sea Liveaboards',
-  tagline: 'Red Sea diving from Sharm el Sheikh',
-  description:
-    'M/Y Brina 1 is a 31 m liveaboard for up to 20 divers, sailing the Classic North of the Red Sea from Sharm el Sheikh: Ras Mohammed, Thistlegorm, Tiran and Abu Nuhas.',
   url: 'https://liveaboard-brina1-redsea.com',
   founded: 1998,
-  port: 'Sharm el Sheikh, Egypt',
+  port: 'Sharm el Sheikh',
 
   contact: {
     // TODO: real numbers / email from the owners. Digits only for WhatsApp, with country code (e.g. 201xxxxxxxxx).
@@ -26,15 +24,17 @@ export const site = {
     facebook: 'https://www.facebook.com/Brinaliveaboard/',
   },
 
+  /** Main navigation: route + key into the dictionary's `nav`. */
   nav: [
-    { href: url('/boat/'), label: 'The Boat' },
-    { href: url('/itinerary/'), label: 'Itinerary' },
-    { href: url('/schedule/'), label: 'Dates & Prices' },
-    { href: url('/contact/'), label: 'Contact' },
+    { path: '/boat/', key: 'boat' },
+    { path: '/itinerary/', key: 'itinerary' },
+    { path: '/schedule/', key: 'schedule' },
+    { path: '/contact/', key: 'contact' },
   ],
 } as const;
 
-export function whatsappLink(message = 'Hello Brina 1! I would like to ask about availability.') {
-  if (!site.contact.whatsapp) return url('/contact/');
+/** WhatsApp chat link with a prefilled message. Falls back to the contact page until a number is set. */
+export function whatsappLink(message: string, lang = 'en') {
+  if (!site.contact.whatsapp) return lurl(lang, '/contact/');
   return `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(message)}`;
 }

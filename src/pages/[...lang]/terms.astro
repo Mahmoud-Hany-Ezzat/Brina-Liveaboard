@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { langPaths, useLang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+
+const { t } = useLang(Astro.params);
+const g = t.legal;
+---
+<Base title={g.termsTitle} description={g.termsDescription} overlayHeader>
+  <PageHead eyebrow={g.eyebrow} title={g.termsTitle} seed={9} />
+  <section class="section"><div class="container stack" style="max-width: 72ch">
+    <!-- TODO: deposit, balance, cancellation, certification and insurance requirements. -->
+    <p class="lead">{g.termsText}</p>
+  </div></section>
+</Base>

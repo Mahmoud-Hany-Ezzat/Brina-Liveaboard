@@ -1,0 +1,154 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Gallery from '../../components/Gallery.astro';
+import Icon from '../../components/Icon.astro';
+import { site, whatsappLink } from '../../data/site';
+import { langPaths, useLang } from '../../i18n';
+
+import hero from '../../assets/boat/underway.jpg';
+import deckPlan from '../../assets/boat/deck-plan.jpg';
+import broadside from '../../assets/boat/broadside.jpg';
+import atDock from '../../assets/boat/at-dock.jpg';
+import harbour from '../../assets/boat/harbour.jpg';
+import exterior2 from '../../assets/boat/exterior-2.jpg';
+import bowLounge from '../../assets/boat/bow-lounge.jpg';
+import upperNight from '../../assets/boat/upper-deck-night.jpg';
+import deck from '../../assets/boat/deck.jpg';
+import saloon from '../../assets/boat/saloon-refit.jpg';
+import bar from '../../assets/boat/bar.jpg';
+import cDouble from '../../assets/cabins/double-refit.jpg';
+import cTwin from '../../assets/cabins/twin-refit.jpg';
+import bath from '../../assets/cabins/bathroom.jpg';
+
+export const getStaticPaths = langPaths;
+
+const { lang, t } = useLang(Astro.params);
+const b = t.boat;
+
+// Same order as boat.galleryAlts in the dictionaries.
+const gallery = [broadside, atDock, exterior2, harbour, saloon, bar, bowLounge, upperNight, deck, cDouble, cTwin, bath].map(
+  (src, i) => ({ src, alt: b.galleryAlts[i] }),
+);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: 'M/Y Brina 1 liveaboard',
+  description: b.description,
+  brand: { '@type': 'Brand', name: site.company },
+};
+---
+<Base title={b.title} description={b.description} image={broadside} overlayHeader jsonLd={jsonLd}>
+  <PageHero image={hero} alt={b.heroAlt} eyebrow="M/Y Brina 1" title={b.heroTitle} lead={b.lead} meta={b.meta} />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">{b.lifeOnBoard}</p>
+        <h2 data-words set:html={b.decksTitle} />
+      </div>
+      <div class="grid grid-4" data-stagger>
+        {b.decks.map((d, i) => (
+          <article class="deck-card">
+            <span class="mono deck-card__n">{b.deck} 0{i + 1}</span>
+            <h3>{d.name}</h3>
+            <p class="muted">{d.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="cabins">
+    <div class="container split">
+      <div class="stack" data-reveal="left">
+        <p class="eyebrow">{b.cabinsEyebrow}</p>
+        <h2>{b.cabinsTitle}</h2>
+        <table class="cabins">
+          <thead><tr><th scope="col">{b.th.deck}</th><th scope="col">{b.th.cabin}</th><th scope="col">{b.th.beds}</th></tr></thead>
+          <tbody>
+            {b.cabins.map((c) => (
+              <tr><td>{c.deck}</td><td>{c.name}{c.note && <span class="muted"> · {c.note}</span>}</td><td>{c.beds}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <ul class="ticks">{b.amenities.map((a) => <li><Icon name="check" /> {a}</li>)}</ul>
+      </div>
+      <figure class="plan" data-reveal="right">
+        <a href={deckPlan.src}>
+          <Image src={deckPlan} alt={b.planAlt} widths={[480, 800, 1280]} sizes="(max-width: 900px) 100vw, 50vw" format="webp" quality={80} />
+        </a>
+        <figcaption class="mono">{b.planCaption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">{b.galleryEyebrow}</p>
+        <h2>{b.galleryTitle}</h2>
+      </div>
+      <Gallery images={gallery} />
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container grid grid-2" data-stagger>
+      <div class="card card__body stack incl">
+        <h3>{b.includedTitle}</h3>
+        <ul class="ticks">{b.included.map((i) => <li><Icon name="check" /> {i}</li>)}</ul>
+      </div>
+      <div class="card card__body stack">
+        <h3>{b.extrasTitle}</h3>
+        <ul class="ticks ticks--plus">{b.extras.map((i) => <li><Icon name="plus" /> {i}</li>)}</ul>
+        <p class="muted">{b.extrasNote}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="specs">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">{b.technical}</p>
+        <h2>{b.specsTitle}</h2>
+      </div>
+      <div class="grid grid-2">
+        {b.specs.map((g) => (
+          <table class="spec" data-reveal>
+            <caption>{g.group}</caption>
+            <tbody>{g.rows.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
+          </table>
+        ))}
+      </div>
+      <p class="muted refit">{b.refit}</p>
+      <p><a class="btn btn--cta" href={whatsappLink(t.wa.boatQuote, lang)}><Icon name="whatsapp" /> {b.askQuote}</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .split { display: grid; gap: var(--space-12); grid-template-columns: 1fr 1fr; align-items: start; }
+  @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+  .ticks { list-style: none; padding: 0; display: grid; gap: var(--space-2); }
+  .ticks li { display: flex; gap: var(--space-3); align-items: center; }
+  .ticks :global(svg) { color: var(--cyan-500); width: 1.2em; height: 1.2em; flex: none; }
+  .ticks--plus :global(svg) { color: var(--coral-500); }
+
+  table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+  th, td { text-align: left; padding: var(--space-3) var(--space-2); border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-muted); border-bottom: 1.5px solid var(--ink); }
+  .spec caption { text-align: left; font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; padding-bottom: var(--space-3); border-bottom: 1.5px solid var(--ink); }
+  .spec th { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--c-muted); width: 42%; padding-top: 0.95rem; }
+  .plan { background: var(--c-surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: var(--space-4); }
+  .plan figcaption { color: var(--c-muted); margin-top: var(--space-3); }
+  .deck-card { display: grid; gap: var(--space-3); align-content: start; padding-top: var(--space-4); border-top: 1.5px solid var(--ink); }
+  .deck-card__n { color: var(--dolphin); }
+  .deck-card h3 { font-size: 1.5rem; }
+  .incl { border-top: 3px solid var(--lagoon-ink); }
+  .spec tbody tr { transition: background-color 0.2s; }
+  .spec tbody tr:hover { background: var(--paper-2); }
+  .refit { margin-block: var(--space-8) var(--space-6); }
+</style>

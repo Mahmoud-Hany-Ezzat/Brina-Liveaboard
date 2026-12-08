@@ -1,47 +1,42 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
-import Icon from '../components/Icon.astro';
-import { site, whatsappLink } from '../data/site';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Icon from '../../components/Icon.astro';
+import { site, whatsappLink } from '../../data/site';
+import { langPaths, useLang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+
+const { lang, t } = useLang(Astro.params);
+const c = t.contact;
 
 // Only channels that are filled in src/data/site.ts are shown.
 const channels = [
-  site.contact.whatsapp && { icon: 'whatsapp', label: 'WhatsApp', value: 'Fastest reply', href: whatsappLink(), primary: true },
-  site.contact.email && { icon: 'mail', label: 'Email', value: site.contact.email, href: `mailto:${site.contact.email}` },
-  site.contact.phone && { icon: 'phone', label: 'Phone', value: site.contact.phone, href: `tel:${site.contact.phone}` },
-  { icon: 'instagram', label: 'Instagram', value: `DM ${site.social.instagramHandle}`, href: site.social.instagram, external: true },
-  { icon: 'facebook', label: 'Facebook', value: 'Message the Brina page', href: site.social.facebook, external: true },
+  site.contact.whatsapp && { icon: 'whatsapp', label: 'WhatsApp', value: c.whatsappValue, href: whatsappLink(t.wa.hello, lang), primary: true },
+  site.contact.email && { icon: 'mail', label: c.email, value: site.contact.email, href: `mailto:${site.contact.email}` },
+  site.contact.phone && { icon: 'phone', label: c.phone, value: site.contact.phone, href: `tel:${site.contact.phone}` },
+  { icon: 'instagram', label: 'Instagram', value: c.instagramValue(site.social.instagramHandle), href: site.social.instagram, external: true },
+  { icon: 'facebook', label: 'Facebook', value: c.facebookValue, href: site.social.facebook, external: true },
 ].filter(Boolean) as { icon: 'whatsapp' | 'mail' | 'phone' | 'instagram' | 'facebook'; label: string; value: string; href: string; primary?: boolean; external?: boolean }[];
-
-const tips = [
-  'The week you want. Every trip leaves Sharm el Sheikh on a Saturday.',
-  'How many guests, up to 20.',
-  'Roughly how experienced the group is.',
-];
 ---
-<Base title="Contact & Booking" description="Ask about dates and full-charter prices for M/Y Brina 1: dive clubs, agencies and groups of up to 20 guests." overlayHeader>
-  <PageHead
-    eyebrow="Contact & booking"
-    title={'Tell us about <span class="accent">your group</span>'}
-    lead="Brina 1 books as a full charter, for dive clubs, agencies and groups of friends of up to 20. Send your week and group size and we'll come back with availability and a quote."
-    seed={6}
-  />
+<Base title={c.title} description={c.description} overlayHeader>
+  <PageHead eyebrow={c.eyebrow} title={c.heading} lead={c.lead} seed={6} />
 
   <section class="section">
     <div class="container contact">
       <div class="stack">
-        <p class="eyebrow">What to send us</p>
+        <p class="eyebrow">{c.whatToSend}</p>
         <ol class="tips" data-stagger>
-          {tips.map((t, i) => <li><span class="mono">0{i + 1}</span>{t}</li>)}
+          {c.tips.map((tip, i) => <li><span class="mono">0{i + 1}</span>{tip}</li>)}
         </ol>
       </div>
 
       <ul class="channels" data-stagger>
-        {channels.map((c) => (
+        {channels.map((ch) => (
           <li>
-            <a class:list={['channel', { 'channel--primary': c.primary }]} href={c.href} {...(c.external ? { target: '_blank', rel: 'noopener' } : {})}>
-              <span class="channel__icon"><Icon name={c.icon} /></span>
-              <span class="channel__text"><strong>{c.label}</strong><span>{c.value}</span></span>
+            <a class:list={['channel', { 'channel--primary': ch.primary }]} href={ch.href} {...(ch.external ? { target: '_blank', rel: 'noopener' } : {})}>
+              <span class="channel__icon"><Icon name={ch.icon} /></span>
+              <span class="channel__text"><strong>{ch.label}</strong><span>{ch.value}</span></span>
               <Icon name="arrow" class="channel__arrow" />
             </a>
           </li>

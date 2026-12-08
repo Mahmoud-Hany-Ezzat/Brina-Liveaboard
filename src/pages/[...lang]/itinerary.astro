@@ -1,53 +1,52 @@
 ---
 import { Image } from 'astro:assets';
-import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import Icon from '../components/Icon.astro';
-import { whatsappLink } from '../data/site';
-import { itinerary, sites } from '../data/itinerary';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { site, whatsappLink } from '../../data/site';
+import { sites } from '../../data/itinerary';
+import { langPaths, useLang } from '../../i18n';
 
-import hero from '../assets/dive/reef.jpg';
-import ras from '../assets/dive/ras-mohammed.jpg';
-import thistlegorm from '../assets/dive/thistlegorm.jpg';
-import tiran from '../assets/dive/reef.jpg';
-import abuNuhas from '../assets/dive/itinerary-2.jpg';
-import dolphins from '../assets/dive/itinerary-3.jpg';
+import hero from '../../assets/dive/reef.jpg';
+import ras from '../../assets/dive/ras-mohammed.jpg';
+import thistlegorm from '../../assets/dive/thistlegorm.jpg';
+import tiran from '../../assets/dive/reef.jpg';
+import abuNuhas from '../../assets/dive/itinerary-2.jpg';
+import dolphins from '../../assets/dive/itinerary-3.jpg';
 
-const images = [
-  { src: ras, alt: 'Turquoise lagoon at Ras Mohammed National Park' },
-  { src: thistlegorm, alt: 'Bow of the SS Thistlegorm wreck' },
-  { src: tiran, alt: 'Coral reef with schools of anthias' },
-  { src: abuNuhas, alt: 'Divers kitting up on the dive deck of Brina 1' },
-  { src: dolphins, alt: 'Sinai coastline seen from the deck of Brina 1' },
-];
+export const getStaticPaths = langPaths;
+
+const { lang, t } = useLang(Astro.params);
+const p = t.itineraryPage;
+const it = t.itinerary;
+const images = [ras, thistlegorm, tiran, abuNuhas, dolphins];
+const list = it.sites.map((s, i) => ({
+  ...s,
+  type: t.siteTypes[sites[i].type],
+  dives: sites[i].dives.length ? sites[i].dives : [t.home.dolphinReef],
+}));
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'TouristTrip',
-  name: `${itinerary.name} liveaboard from ${itinerary.port}`,
-  description: itinerary.summary,
+  name: `${it.name} · ${site.port}`,
+  description: it.summary,
   touristType: 'Scuba divers',
   itinerary: {
     '@type': 'ItemList',
-    itemListElement: sites.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name })),
+    itemListElement: list.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name })),
   },
 };
 ---
-<Base
-  title="Classic North Itinerary"
-  description="Classic North liveaboard from Sharm el Sheikh: Ras Mohammed, SS Thistlegorm, Straits of Tiran and the Abu Nuhas wrecks, aboard M/Y Brina 1."
-  image={ras}
-  overlayHeader
-  jsonLd={jsonLd}
->
-  <PageHero image={hero} alt="Coral reef with schools of anthias in the northern Red Sea" eyebrow={`${itinerary.departs} · ${itinerary.port}`} title={`The <em class="accent">${itinerary.name}</em>`} lead={itinerary.summary} meta={['7 nights', 'Up to 3 dives a day', '5 areas', 'Reefs & wrecks']} />
+<Base title={p.title} description={p.description} image={ras} overlayHeader jsonLd={jsonLd}>
+  <PageHero image={hero} alt={p.heroAlt} eyebrow={`${it.departs} · ${site.port}`} title={p.heroTitle} lead={it.summary} meta={p.meta} />
 
   <section class="section">
     <div class="container">
       <ol class="sites">
-        {sites.map((s, i) => (
+        {list.map((s, i) => (
           <li class="site">
-            <div class="site__media zoom-img" data-reveal={i % 2 ? 'right' : 'left'}><span class="site__num">{String(i + 1).padStart(2, '0')}</span><Image src={images[i].src} alt={images[i].alt} widths={[480, 800]} sizes="(max-width: 900px) 100vw, 45vw" format="webp" quality={72} /></div>
+            <div class="site__media zoom-img" data-reveal={i % 2 ? 'right' : 'left'}><span class="site__num">{String(i + 1).padStart(2, '0')}</span><Image src={images[i]} alt={p.imageAlts[i]} widths={[480, 800]} sizes="(max-width: 900px) 100vw, 45vw" format="webp" quality={72} /></div>
             <div class="stack" data-reveal>
               <p class="eyebrow">{s.area}</p>
               <h2>{s.name}</h2>
@@ -59,8 +58,8 @@ const jsonLd = {
         ))}
       </ol>
       <aside class="note" data-reveal>
-        <p>{itinerary.note}</p>
-        <a class="btn btn--cta" href={whatsappLink('Hello! I would like to plan a Classic North trip on Brina 1.')}><Icon name="whatsapp" /> Plan your week</a>
+        <p>{it.note}</p>
+        <a class="btn btn--cta" href={whatsappLink(t.wa.planNorth, lang)}><Icon name="whatsapp" /> {p.planWeek}</a>
       </aside>
     </div>
   </section>

@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ScheduleList from '../../components/ScheduleList.astro';
+import Icon from '../../components/Icon.astro';
+import { whatsappLink } from '../../data/site';
+import { getUpcoming } from '../../lib/schedule';
+import { langPaths, useLang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+
+const { lang, t } = useLang(Astro.params);
+const s = t.schedule;
+const upcoming = await getUpcoming();
+---
+<Base title={s.title} description={s.description} overlayHeader>
+  <PageHead eyebrow={s.eyebrow} title={s.heading} lead={s.lead} seed={5} />
+
+  <section class="section">
+    <div class="container">
+      <ScheduleList departures={upcoming} />
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container prices">
+      <div class="stack">
+        <p class="eyebrow">{s.pricesEyebrow}</p>
+        <h2>{s.pricesTitle}</h2>
+      </div>
+      <!-- TODO: add the season price table once the owners confirm prices. -->
+      <div class="stack">
+        <p class="lead">{s.pricesLead}</p>
+        <p><a class="btn btn--cta" href={whatsappLink(t.wa.quote, lang)}><Icon name="whatsapp" /> {s.askQuote}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .prices { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8) var(--space-12); align-items: end; }
+  @media (max-width: 900px) { .prices { grid-template-columns: 1fr; } }
+</style>

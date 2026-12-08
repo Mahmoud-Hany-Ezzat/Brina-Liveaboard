@@ -89,6 +89,17 @@
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
+/* Russian: Bricolage and Instrument Sans have no Cyrillic, so both roles use Onest. */
+html[lang='ru'] {
+  --font-display: 'Onest Variable', system-ui, sans-serif;
+  --font-body: 'Onest Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+/* The Latin "Brina 1" wordmarks keep the brand face in every language. */
+html[lang='ru'] .hero__letters, html[lang='ru'] .footer__word { font-family: 'Bricolage Grotesque Variable', 'Arial Narrow', sans-serif; }
+
+/* Long German and Russian words: let headings break instead of overflowing. */
+h1, h2, h3 { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
+
 /* Reset ----------------------------------------------------------------- */
 *,
 *::before,

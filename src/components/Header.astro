@@ -2,35 +2,50 @@
 import { site, whatsappLink } from '../data/site';
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import { url } from '../lib/url';
+import { lurl } from '../lib/url';
+import { langs, langCodes, dicts, useLang, routeOf } from '../i18n';
 import logoBlue from '../assets/brand/brina-logo.png';
 import logoWhite from '../assets/brand/brina-logo-white.png';
 
 interface Props { overlay?: boolean }
 const { overlay = false } = Astro.props;
-const path = Astro.url.pathname;
+const { lang, t, l } = useLang(Astro.params);
+const route = routeOf(Astro.url.pathname);
 ---
 <header class:list={['header', { 'header--overlay': overlay }]} data-header>
   <div class="container header__inner">
-    <a href={url('/')} class="logo" aria-label="Brina Liveaboard, home">
+    <a href={l('/')} class="logo" aria-label={t.header.home}>
       <Image src={logoWhite} alt="" class="logo__img logo__img--white" width={140} densities={[1, 2]} loading="eager" />
       <Image src={logoBlue} alt="" class="logo__img logo__img--blue" width={140} densities={[1, 2]} loading="eager" />
     </a>
 
-    <nav class="nav" id="site-nav" aria-label="Main">
+    <nav class="nav" id="site-nav" aria-label={t.header.main}>
       <ul>
         {site.nav.map((item, i) => (
           <li>
-            <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>
-              <span class="nav__num">0{i + 1}</span>{item.label}
+            <a href={l(item.path)} aria-current={route.startsWith(item.path) ? 'page' : undefined}>
+              <span class="nav__num">0{i + 1}</span>{t.nav[item.key]}
             </a>
           </li>
         ))}
       </ul>
       <div class="nav__foot">
-        <a class="btn btn--cta nav__cta" href={whatsappLink()}>
-          <Icon name="whatsapp" /> Check dates
+        <ul class="lang-row" aria-label={t.header.language}>
+          {langs.map((x) => (
+            <li><a href={lurl(x, route)} hreflang={x} lang={x} aria-current={x === lang ? 'true' : undefined}>{dicts[x].langName}</a></li>
+          ))}
+        </ul>
+        <a class="btn btn--cta nav__cta" href={whatsappLink(t.wa.hello, lang)}>
+          <Icon name="whatsapp" /> {t.header.checkDates}
         </a>
+        <details class="lang" data-lang>
+          <summary aria-label={t.header.language}>{langCodes[lang]}<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" /></svg></summary>
+          <ul class="lang__menu">
+            {langs.map((x) => (
+              <li><a href={lurl(x, route)} hreflang={x} lang={x} aria-current={x === lang ? 'true' : undefined}><span class="lang__code">{langCodes[x]}</span>{dicts[x].langName}</a></li>
+            ))}
+          </ul>
+        </details>
         <a class="nav__ig" href={site.social.instagram} target="_blank" rel="noopener">
           <Icon name="instagram" /> {site.social.instagramHandle}
         </a>
@@ -38,7 +53,7 @@ const path = Astro.url.pathname;
     </nav>
 
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
-      <span class="visually-hidden">Menu</span>
+      <span class="visually-hidden">{t.header.menu}</span>
       <span class="burger" aria-hidden="true"><span></span><span></span></span>
     </button>
   </div>
@@ -63,6 +78,15 @@ const path = Astro.url.pathname;
   };
   onScroll();
   addEventListener('scroll', onScroll, { passive: true });
+
+  // Close the language menu on an outside click or Escape.
+  const langMenu = document.querySelector<HTMLDetailsElement>('[data-lang]');
+  document.addEventListener('click', (e) => {
+    if (langMenu?.open && !langMenu.contains(e.target as Node)) langMenu.open = false;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && langMenu?.open) { langMenu.open = false; langMenu.querySelector('summary')?.focus(); }
+  });
 </script>
 
 <style>
@@ -118,6 +142,36 @@ const path = Astro.url.pathname;
   .nav__cta { min-height: 42px; padding-inline: 1.1rem; }
   .nav__ig { display: none; }
 
+  /* Language switcher: dropdown on desktop, a row of names in the mobile menu. */
+  .lang { position: relative; }
+  .lang summary {
+    display: inline-flex; align-items: center; gap: 0.4em; list-style: none; cursor: pointer;
+    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em;
+    padding: 0.55rem 0.7rem; border: 1px solid currentColor; border-radius: 999px; opacity: 0.85;
+    transition: opacity 0.2s;
+  }
+  .lang summary::-webkit-details-marker { display: none; }
+  .lang summary:hover, .lang[open] summary { opacity: 1; }
+  .lang summary svg { width: 0.6rem; transition: transform 0.3s var(--ease-out); }
+  .lang[open] summary svg { transform: rotate(180deg); }
+  .nav .lang__menu {
+    position: absolute; top: calc(100% + 0.5rem); right: 0; min-width: 11rem; z-index: 10;
+    list-style: none; margin: 0; padding: 0.35rem;
+    background: var(--abyss); color: var(--paper); border-radius: 0.75rem;
+    box-shadow: 0 18px 40px -12px rgb(11 37 69 / 0.45);
+  }
+  .nav .lang__menu a {
+    display: flex; align-items: center; gap: 0.75rem; padding: 0.55rem 0.7rem; border-radius: 0.5rem;
+    text-decoration: none; font-size: var(--fs-sm); font-weight: 500;
+  }
+  .nav .lang__menu a:hover { background: var(--abyss-2); }
+  .nav .lang__menu a[aria-current] { color: var(--lagoon); }
+  .lang__code { font-family: var(--font-mono); font-size: 0.7rem; opacity: 0.6; width: 1.6rem; }
+  .nav .lang-row { display: none; }
+  .nav .lang__menu { display: block; flex-direction: column; gap: 0; }
+  .nav .lang__menu a::after, .nav .lang-row a::after { display: none; }
+  .lang:not([open]) .lang__menu { display: none; }
+
   .menu-toggle { display: none; background: none; border: 0; padding: var(--space-3); margin-right: calc(var(--space-3) * -1); cursor: pointer; }
   .burger { display: grid; gap: 7px; width: 26px; }
   .burger span { height: 2px; background: currentColor; transition: transform 0.4s var(--ease-out); }
@@ -147,6 +201,11 @@ const path = Astro.url.pathname;
     .nav ul a[aria-current='page'] { color: var(--lagoon); }
     .nav__num { font-size: 0.75rem; color: var(--dolphin); opacity: 1; }
     .nav__foot { flex-direction: column; align-items: stretch; gap: var(--space-4); }
+    .lang { display: none; }
+    .nav .lang-row { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.1rem; list-style: none; padding: 0; margin: 0 0 var(--space-2); }
+    .nav .lang-row li { border: 0; }
+    .nav .lang-row a { font-family: var(--font-mono); font-size: var(--fs-sm); text-decoration: none; opacity: 0.7; padding-block: 0.3rem; }
+    .nav .lang-row a[aria-current] { opacity: 1; color: var(--lagoon); text-decoration: underline; text-underline-offset: 0.3em; }
     .nav__ig { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; font-family: var(--font-mono); font-size: var(--fs-sm); text-decoration: none; opacity: 0.85; }
     .nav__ig :global(svg) { width: 1.2em; height: 1.2em; }
     .header:not(.header--overlay).is-open { color: var(--paper); border-color: transparent; }

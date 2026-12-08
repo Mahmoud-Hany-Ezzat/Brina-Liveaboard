@@ -1,35 +1,38 @@
 ---
 import { Image } from 'astro:assets';
-import Base from '../layouts/Base.astro';
-import ScheduleList from '../components/ScheduleList.astro';
-import Contours from '../components/Contours.astro';
-import Icon from '../components/Icon.astro';
-import { url } from '../lib/url';
-import { site, whatsappLink } from '../data/site';
-import { itinerary, sites } from '../data/itinerary';
-import { posts } from '../data/instagram';
-import { getUpcoming } from '../lib/schedule';
+import Base from '../../layouts/Base.astro';
+import ScheduleList from '../../components/ScheduleList.astro';
+import Contours from '../../components/Contours.astro';
+import Icon from '../../components/Icon.astro';
+import { site, whatsappLink } from '../../data/site';
+import { sites } from '../../data/itinerary';
+import { posts } from '../../data/instagram';
+import { getUpcoming } from '../../lib/schedule';
+import { langPaths, useLang } from '../../i18n';
 
-import hero from '../assets/boat/broadside.jpg';
-import exterior from '../assets/boat/at-dock.jpg';
-import saloon from '../assets/boat/saloon-refit.jpg';
-import cabin from '../assets/cabins/double-refit.jpg';
-import deck from '../assets/boat/bow-lounge.jpg';
-import ras from '../assets/dive/ras-mohammed.jpg';
-import thistlegorm from '../assets/dive/thistlegorm.jpg';
-import reef from '../assets/dive/reef.jpg';
-import diveDeck from '../assets/dive/itinerary-2.jpg';
-import coast from '../assets/dive/itinerary-3.jpg';
+import hero from '../../assets/boat/broadside.jpg';
+import exterior from '../../assets/boat/at-dock.jpg';
+import saloon from '../../assets/boat/saloon-refit.jpg';
+import cabin from '../../assets/cabins/double-refit.jpg';
+import deck from '../../assets/boat/bow-lounge.jpg';
+import ras from '../../assets/dive/ras-mohammed.jpg';
+import thistlegorm from '../../assets/dive/thistlegorm.jpg';
+import reef from '../../assets/dive/reef.jpg';
+import diveDeck from '../../assets/dive/itinerary-2.jpg';
+import coast from '../../assets/dive/itinerary-3.jpg';
 
+export const getStaticPaths = langPaths;
+
+const { lang, t, l } = useLang(Astro.params);
+const h = t.home;
 const upcoming = await getUpcoming();
 
-const siteImages = [
-  { src: ras, alt: 'Lagoon at Ras Mohammed National Park' },
-  { src: thistlegorm, alt: 'Bow of the SS Thistlegorm' },
-  { src: reef, alt: 'Anthias over hard coral' },
-  { src: diveDeck, alt: 'Divers kitting up on the dive deck' },
-  { src: coast, alt: 'Sinai coastline from the deck' },
-];
+const siteImages = [ras, thistlegorm, reef, diveDeck, coast];
+const log = t.itinerary.sites.map((s, i) => ({
+  ...s,
+  type: t.siteTypes[sites[i].type],
+  dives: sites[i].dives.length ? sites[i].dives : [h.dolphinReef],
+}));
 
 const ticker = [
   'SS Thistlegorm · 1941',
@@ -40,21 +43,10 @@ const ticker = [
   'Thomas Canyon',
   'Chrisoula K · 1981',
   'Kimon M · 1978',
-  'Dolphin reef',
+  h.dolphinReef,
 ];
 
-const specs = [
-  { count: 31, unit: 'm', label: 'Length overall' },
-  { count: 20, unit: '', label: 'Guests, max' },
-  { count: 10, unit: '', label: 'Cabins, all en-suite' },
-  { count: 3, unit: '/day', label: 'Dives, plus a night dive' },
-];
-
-const onboard = [
-  { title: 'Full charter only', text: 'No mixing with strangers. Your group books the whole boat and sets the pace.' },
-  { title: 'Dives that suit everyone', text: 'Famous sites, none of them demanding. Good for a first liveaboard and for photographers.' },
-  { title: 'Proper food', text: 'Cooked on board every day, buffet style. Tell us about vegetarians and allergies before you sail.' },
-];
+const specs = [31, 20, 10, 3].map((count, i) => ({ count, ...h.specs[i] }));
 ---
 <Base title={site.name} overlayHeader>
   <!-- Hero ------------------------------------------------------------ -->
@@ -62,7 +54,7 @@ const onboard = [
     <div class="hero__media">
       <Image
         src={hero}
-        alt="M/Y Brina 1 broadside on deep blue water"
+        alt={h.heroAlt}
         widths={[640, 960, 1280, 1920, 2560]}
         sizes="100vw"
         format="webp"
@@ -75,30 +67,30 @@ const onboard = [
 
     <div class="container hero__top mono">
       <span>27°55′N · 34°20′E</span>
-      <span>Est. {site.founded}</span>
+      <span>{h.est} {site.founded}</span>
     </div>
 
     <div class="container hero__body">
       <h1 class="hero__name">
         <span class="hero__letters" aria-hidden="true">
-          {'Brina'.split('').map((l, i) => <span style={`--d: ${i}`}>{l}</span>)}
+          {'Brina'.split('').map((c, i) => <span style={`--d: ${i}`}>{c}</span>)}
           <span class="hero__one" style="--d: 5">1</span>
         </span>
-        <span class="visually-hidden">Brina 1, Red Sea liveaboard from Sharm el Sheikh</span>
+        <span class="visually-hidden">{h.h1}</span>
       </h1>
-      <p class="hero__line">A week on the Red Sea's Classic North, out of Sharm el Sheikh.</p>
+      <p class="hero__line">{h.line}</p>
       <div class="hero__aside">
-        <p>Ras Mohammed, the Thistlegorm and the Abu Nuhas wrecks. Seven nights on a 31 m yacht with room for 20 divers.</p>
+        <p>{h.aside}</p>
         <div class="actions">
-          <a class="btn btn--cta" href={url('/schedule/')}>See dates <Icon name="arrow" /></a>
-          <a class="btn btn--glass" href={whatsappLink()}><Icon name="whatsapp" /> Message us</a>
+          <a class="btn btn--cta" href={l('/schedule/')}>{h.seeDates} <Icon name="arrow" /></a>
+          <a class="btn btn--glass" href={whatsappLink(t.wa.hello, lang)}><Icon name="whatsapp" /> {h.messageUs}</a>
         </div>
       </div>
     </div>
 
     <div class="ticker" aria-hidden="true">
       <div class="ticker__track mono">
-        {[0, 1].map(() => ticker.map((t) => <span>{t}</span>))}
+        {[0, 1].map(() => ticker.map((x) => <span>{x}</span>))}
       </div>
     </div>
   </section>
@@ -107,8 +99,8 @@ const onboard = [
   <section class="section intro">
     <div class="container intro__grid">
       <div class="intro__text">
-        <p class="eyebrow">Logbook · Entry 01</p>
-        <h2 data-words>Twenty divers, ten cabins and a crew that has worked these reefs since <span class="accent">1998</span>.</h2>
+        <p class="eyebrow">{h.logbook}</p>
+        <h2 data-words set:html={h.logbookTitle} />
         <dl class="specs" data-stagger>
           {specs.map((s) => (
             <div class="specs__row">
@@ -119,8 +111,8 @@ const onboard = [
         </dl>
       </div>
       <figure class="intro__fig" data-reveal="curtain">
-        <Image src={exterior} alt="Brina 1 moored in clear turquoise water" widths={[480, 720, 960]} sizes="(max-width: 900px) 100vw, 42vw" format="webp" quality={72} />
-        <figcaption class="mono">Fig. 01 · M/Y Brina 1 alongside</figcaption>
+        <Image src={exterior} alt={h.figAlt} widths={[480, 720, 960]} sizes="(max-width: 900px) 100vw, 42vw" format="webp" quality={72} />
+        <figcaption class="mono">{h.figCaption}</figcaption>
       </figure>
     </div>
   </section>
@@ -130,28 +122,28 @@ const onboard = [
     <div class="container">
       <div class="section-head section-head--split">
         <div class="stack">
-          <p class="eyebrow">On board</p>
-          <h2 data-words>Built for groups who want the boat to <span class="accent">themselves</span>.</h2>
+          <p class="eyebrow">{h.onboard}</p>
+          <h2 data-words set:html={h.onboardTitle} />
         </div>
-        <p class="lead" data-reveal>A refitted saloon, two sun decks, ten en-suite cabins and a dive deck laid out so three dives a day never feel like a rush.</p>
+        <p class="lead" data-reveal>{h.onboardLead}</p>
       </div>
 
       <div class="onboard__grid">
         <figure class="ob ob--a zoom-img" data-reveal="curtain">
-          <Image src={saloon} alt="The refitted saloon aboard Brina 1" widths={[480, 800, 1100]} sizes="(max-width: 1000px) 100vw, 45vw" format="webp" quality={72} />
-          <figcaption class="mono">Saloon · refitted 2022</figcaption>
+          <Image src={saloon} alt={h.saloonAlt} widths={[480, 800, 1100]} sizes="(max-width: 1000px) 100vw, 45vw" format="webp" quality={72} />
+          <figcaption class="mono">{h.saloonCap}</figcaption>
         </figure>
         <figure class="ob ob--b zoom-img" data-reveal="curtain" style="--i: 1">
-          <Image src={cabin} alt="Refitted double cabin with wood panelling" widths={[360, 600]} sizes="(max-width: 1000px) 50vw, 25vw" format="webp" quality={72} />
-          <figcaption class="mono">Double cabin</figcaption>
+          <Image src={cabin} alt={h.cabinAlt} widths={[360, 600]} sizes="(max-width: 1000px) 50vw, 25vw" format="webp" quality={72} />
+          <figcaption class="mono">{h.cabinCap}</figcaption>
         </figure>
         <figure class="ob ob--c zoom-img" data-reveal="curtain" style="--i: 2">
-          <Image src={deck} alt="Cushioned lounge on the bow" widths={[360, 600]} sizes="(max-width: 1000px) 50vw, 25vw" format="webp" quality={72} />
-          <figcaption class="mono">Bow lounge</figcaption>
+          <Image src={deck} alt={h.deckAlt} widths={[360, 600]} sizes="(max-width: 1000px) 50vw, 25vw" format="webp" quality={72} />
+          <figcaption class="mono">{h.deckCap}</figcaption>
         </figure>
 
         <ol class="points" data-stagger>
-          {onboard.map((p, i) => (
+          {h.points.map((p, i) => (
             <li>
               <span class="mono points__n">0{i + 1}</span>
               <h3>{p.title}</h3>
@@ -160,7 +152,7 @@ const onboard = [
           ))}
         </ol>
       </div>
-      <p class="more"><a class="btn btn--dark" href={url('/boat/')}>Cabins, deck plan and specs <Icon name="arrow" /></a></p>
+      <p class="more"><a class="btn btn--dark" href={l('/boat/')}>{h.boatLink} <Icon name="arrow" /></a></p>
     </div>
   </section>
 
@@ -170,16 +162,16 @@ const onboard = [
     <div class="container">
       <div class="section-head section-head--split">
         <div class="stack">
-          <p class="eyebrow">Dive log · {itinerary.departs}</p>
-          <h2 data-words>Five areas. One <span class="accent">week</span>.</h2>
+          <p class="eyebrow">{h.diveLog} · {t.itinerary.departs}</p>
+          <h2 data-words set:html={h.diveLogTitle} />
         </div>
-        <p class="lead" data-reveal>{itinerary.summary}</p>
+        <p class="lead" data-reveal>{t.itinerary.summary}</p>
       </div>
 
       <ol class="log" data-stagger>
-        {sites.map((s, i) => (
+        {log.map((s, i) => (
           <li>
-            <a class="log__row" href={url('/itinerary/')}>
+            <a class="log__row" href={l('/itinerary/')}>
               <span class="mono log__n">{String(i + 1).padStart(2, '0')}</span>
               <span class="log__name">
                 <span class="log__title">{s.name}</span>
@@ -191,13 +183,13 @@ const onboard = [
               </span>
               <span class="badge">{s.type}</span>
               <span class="log__thumb">
-                <Image src={siteImages[i].src} alt={siteImages[i].alt} widths={[240, 480]} sizes="240px" format="webp" quality={65} />
+                <Image src={siteImages[i]} alt={h.siteAlts[i]} widths={[240, 480]} sizes="240px" format="webp" quality={65} />
               </span>
             </a>
           </li>
         ))}
       </ol>
-      <p class="more"><a class="btn btn--lagoon" href={url('/itinerary/')}>The full route <Icon name="arrow" /></a></p>
+      <p class="more"><a class="btn btn--lagoon" href={l('/itinerary/')}>{h.fullRoute} <Icon name="arrow" /></a></p>
     </div>
   </section>
 
@@ -205,27 +197,27 @@ const onboard = [
   <section class="section insta">
     <div class="container">
       <div class="insta__head">
-        <p class="eyebrow">From the boat</p>
+        <p class="eyebrow">{h.fromBoat}</p>
         <a class="insta__handle" href={site.social.instagram} target="_blank" rel="noopener" data-reveal>
           {site.social.instagramHandle}<Icon name="arrow" />
         </a>
-        <p class="lead" data-reveal>Surface intervals, night dives, the Thistlegorm's motorbikes. We post from the boat between dives.</p>
+        <p class="lead" data-reveal>{h.instaLead}</p>
       </div>
 
       <ul class="insta__grid" data-stagger>
-        {posts.map((p) => (
+        {posts.map((p, i) => (
           <li>
             <a class="tile" href={p.href} target="_blank" rel="noopener">
-              <Image src={p.image} alt={p.alt} widths={[320, 520, 800]} sizes="(max-width: 700px) 50vw, 33vw" format="webp" quality={68} />
+              <Image src={p.image} alt={t.instagram[i].alt} widths={[320, 520, 800]} sizes="(max-width: 700px) 50vw, 33vw" format="webp" quality={68} />
               <span class="tile__cap">
                 <Icon name="instagram" />
-                {p.caption && <span>{p.caption}</span>}
+                <span>{t.instagram[i].caption}</span>
               </span>
             </a>
           </li>
         ))}
       </ul>
-      <p class="more"><a class="btn btn--ghost" href={site.social.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> Follow on Instagram</a></p>
+      <p class="more"><a class="btn btn--ghost" href={site.social.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> {h.follow}</a></p>
     </div>
   </section>
 
@@ -234,15 +226,15 @@ const onboard = [
     <div class="container">
       <div class="section-head section-head--split">
         <div class="stack">
-          <p class="eyebrow">Departures · Saturdays</p>
-          <h2 data-words>Pick your <span class="accent">week</span>.</h2>
+          <p class="eyebrow">{h.departures}</p>
+          <h2 data-words set:html={h.datesTitle} />
         </div>
-        <p class="lead" data-reveal>Every trip leaves Sharm el Sheikh on a Saturday and books as a full charter, for dive clubs, agencies and groups of friends.</p>
+        <p class="lead" data-reveal>{h.datesLead}</p>
       </div>
       <div data-reveal>
         <ScheduleList departures={upcoming} limit={6} />
       </div>
-      {upcoming.length > 6 && <p class="more"><a class="btn btn--dark" href={url('/schedule/')}>All dates <Icon name="arrow" /></a></p>}
+      {upcoming.length > 6 && <p class="more"><a class="btn btn--dark" href={l('/schedule/')}>{h.allDates} <Icon name="arrow" /></a></p>}
     </div>
   </section>
 
@@ -250,13 +242,13 @@ const onboard = [
   <section class="cta">
     <Contours rings={12} seed={7} cx={0.85} cy={0.6} class="cta__contours" />
     <div class="container cta__inner">
-      <p class="mono cta__kicker">Up to 20 guests · Full charter</p>
-      <h2 class="cta__title" data-words>Bring your group. We'll handle the week.</h2>
+      <p class="mono cta__kicker">{h.ctaKicker}</p>
+      <h2 class="cta__title" data-words>{h.ctaTitle}</h2>
       <div class="cta__side">
-        <p>Send the week you want and how many divers. We reply with availability and a charter quote, usually within a day.</p>
+        <p>{h.ctaText}</p>
         <div class="actions">
-          <a class="btn btn--dark" href={whatsappLink()}><Icon name="whatsapp" /> Message on WhatsApp</a>
-          <a class="btn btn--ghost" href={url('/contact/')}>Other ways to reach us</a>
+          <a class="btn btn--dark" href={whatsappLink(t.wa.hello, lang)}><Icon name="whatsapp" /> {h.ctaWhatsapp}</a>
+          <a class="btn btn--ghost" href={l('/contact/')}>{h.ctaOther}</a>
         </div>
       </div>
     </div>

@@ -2,36 +2,39 @@
 import type { Departure } from '../lib/schedule';
 import { whatsappLink } from '../data/site';
 import Icon from './Icon.astro';
+import { useLang } from '../i18n';
 
 interface Props { departures: Departure[]; limit?: number }
 const { departures, limit } = Astro.props;
+const { lang, t } = useLang(Astro.params);
+const s = t.schedule;
 const list = limit ? departures.slice(0, limit) : departures;
 
-const fmt = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const fmt = new Intl.DateTimeFormat(t.dateLocale, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const addDays = (d: Date, n: number) => new Date(d.getTime() + n * 864e5);
-const label = { available: 'Available', 'on-hold': 'On hold', booked: 'Chartered' } as const;
+const label = { available: s.available, 'on-hold': s.onHold, booked: s.booked } as const;
 
 // Group by month for scanning.
 const groups = new Map<string, Departure[]>();
 for (const d of list) {
-  const key = d.date.toLocaleString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const key = d.date.toLocaleString(t.dateLocale, { month: 'long', year: 'numeric', timeZone: 'UTC' });
   groups.set(key, [...(groups.get(key) ?? []), d]);
 }
 ---
 {list.length === 0 ? (
   <div class="empty card card__body">
-    <h3>Next season's dates are being finalised</h3>
-    <p class="muted">Message us for the newest calendar and full-charter prices. We usually reply within a day.</p>
-    <a class="btn btn--cta" href={whatsappLink('Hello! Could you send me the next season dates and prices for Brina 1?')}>
-      <Icon name="whatsapp" /> Ask for dates
+    <h3>{s.emptyTitle}</h3>
+    <p class="muted">{s.emptyText}</p>
+    <a class="btn btn--cta" href={whatsappLink(t.wa.nextSeason, lang)}>
+      <Icon name="whatsapp" /> {s.askDates}
     </a>
   </div>
 ) : (
   <div class="sched">
-    <ul class="legend" aria-label="Legend">
-      <li><span class="dot dot--available"></span> Available</li>
-      <li><span class="dot dot--on-hold"></span> On hold (may free up)</li>
-      <li><span class="dot dot--booked"></span> Chartered</li>
+    <ul class="legend" aria-label={s.legend}>
+      <li><span class="dot dot--available"></span> {s.available}</li>
+      <li><span class="dot dot--on-hold"></span> {s.onHoldLegend}</li>
+      <li><span class="dot dot--booked"></span> {s.booked}</li>
     </ul>
     {[...groups].map(([month, deps]) => (
       <section class="month">
@@ -44,11 +47,11 @@ for (const d of list) {
                 <span class="muted"> → {fmt.format(addDays(d.date, 7))}</span>
               </span>
               <span class="row__meta">
-                {d.season === 'low' && <span class="badge">Low season</span>}
+                {d.season === 'low' && <span class="badge">{s.lowSeason}</span>}
                 <span class="status"><span class:list={['dot', `dot--${d.status}`]}></span>{label[d.status]}</span>
               </span>
               {d.status !== 'booked' ? (
-                <a class="btn btn--dark row__cta" href={whatsappLink(`Hello! Is Brina 1 available for the week of ${fmt.format(d.date)}?`)}>Enquire</a>
+                <a class="btn btn--dark row__cta" href={whatsappLink(t.wa.week(fmt.format(d.date)), lang)}>{s.enquire}</a>
               ) : <span class="row__cta"></span>}
             </li>
           ))}

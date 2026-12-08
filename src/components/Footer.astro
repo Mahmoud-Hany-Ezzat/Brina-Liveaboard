@@ -1,32 +1,33 @@
 ---
 import { site, whatsappLink } from '../data/site';
 import Icon from './Icon.astro';
-import { url } from '../lib/url';
+import { useLang } from '../i18n';
 import Contours from './Contours.astro';
 import { Image } from 'astro:assets';
 import logoWhite from '../assets/brand/brina-logo-white.png';
 const year = new Date().getFullYear();
+const { lang, t, l } = useLang(Astro.params);
 ---
 <footer class="footer">
   <Contours rings={16} seed={4} cx={0.15} cy={0.9} class="footer__contours" />
   <div class="container footer__grid">
     <div class="footer__intro">
       <Image src={logoWhite} alt="VIP Brina Liveaboard, Sharm El Sheikh" class="footer__logo" width={200} densities={[1, 2]} />
-      <p class="mono footer__coords">27°55′N · 34°20′E · Home port Sharm el Sheikh</p>
-      <p class="footer__pitch">A 31 m liveaboard for up to 20 divers, run by {site.company} since {site.founded}.</p>
+      <p class="mono footer__coords">27°55′N · 34°20′E · {t.footer.homePort}</p>
+      <p class="footer__pitch">{t.footer.pitch(site.company, site.founded)}</p>
     </div>
 
     <nav aria-label="Footer">
-      <p class="mono footer__title">Explore</p>
+      <p class="mono footer__title">{t.footer.explore}</p>
       <ul>
-        {site.nav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
+        {site.nav.map((i) => <li><a href={l(i.path)}>{t.nav[i.key]}</a></li>)}
       </ul>
     </nav>
 
     <div>
-      <p class="mono footer__title">Talk to us</p>
+      <p class="mono footer__title">{t.footer.talk}</p>
       <ul>
-        <li><a href={whatsappLink()}><Icon name="whatsapp" /> WhatsApp</a></li>
+        <li><a href={whatsappLink(t.wa.hello, lang)}><Icon name="whatsapp" /> WhatsApp</a></li>
         {site.contact.email && <li><a href={`mailto:${site.contact.email}`}><Icon name="mail" /> {site.contact.email}</a></li>}
         {site.contact.phone && <li><a href={`tel:${site.contact.phone}`}><Icon name="phone" /> {site.contact.phone}</a></li>}
         <li><a href={site.social.instagram} rel="noopener" target="_blank"><Icon name="instagram" /> {site.social.instagramHandle}</a></li>
@@ -39,7 +40,7 @@ const year = new Date().getFullYear();
 
   <div class="container footer__legal">
     <p>© {year} {site.company}</p>
-    <p><a href={url('/privacy/')}>Privacy</a> · <a href={url('/terms/')}>Booking terms</a></p>
+    <p><a href={l('/privacy/')}>{t.footer.privacy}</a> · <a href={l('/terms/')}>{t.footer.terms}</a></p>
   </div>
 </footer>
 

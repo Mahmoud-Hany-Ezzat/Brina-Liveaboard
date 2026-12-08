@@ -4,6 +4,8 @@ import '@fontsource/instrument-sans/latin-400.css';
 import '@fontsource/instrument-sans/latin-500.css';
 import '@fontsource/instrument-sans/latin-600.css';
 import '@fontsource-variable/jetbrains-mono';
+// Cyrillic fallback for Russian: the display and body faces have no Cyrillic glyphs.
+import '@fontsource-variable/onest';
 import '../styles/global.css';
 import displayUrl from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 import bodyUrl from '@fontsource/instrument-sans/files/instrument-sans-latin-400-normal.woff2?url';
@@ -11,7 +13,8 @@ import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
-import { url } from '../lib/url';
+import { url, lurl } from '../lib/url';
+import { langs, useLang, routeOf } from '../i18n';
 import { site, whatsappLink } from '../data/site';
 import ogDefault from '../assets/boat/broadside.jpg';
 
@@ -21,10 +24,16 @@ interface Props {
   image?: ImageMetadata;
   overlayHeader?: boolean;
   jsonLd?: Record<string, unknown>;
+  /** False on pages that exist only in English (404). */
+  translated?: boolean;
 }
-const { title, description = site.description, image = ogDefault, overlayHeader = false, jsonLd } = Astro.props;
+const { lang, t } = useLang(Astro.params);
+const { title, description = t.meta.description, image = ogDefault, overlayHeader = false, jsonLd, translated = true } = Astro.props;
+const route = routeOf(Astro.url.pathname);
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const fullTitle = title === site.name ? `${site.name} — ${site.tagline}` : `${title} | ${site.name}`;
+// Soft hyphens help long German headings wrap; they don't belong in the tab title.
+const plainTitle = title.replaceAll('\u00AD', '');
+const fullTitle = plainTitle === site.name ? `${site.name} — ${t.meta.tagline}` : `${plainTitle} | ${site.name}`;
 const og = await getImage({ src: image, width: 1200, format: 'jpg', quality: 80 });
 
 const organization = {
@@ -38,7 +47,7 @@ const organization = {
 };
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -46,6 +55,8 @@ const organization = {
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {translated && langs.map((l) => <link rel="alternate" hreflang={l} href={new URL(lurl(l, route), Astro.site)} />)}
+    {translated && <link rel="alternate" hreflang="x-default" href={new URL(lurl('en', route), Astro.site)} />}
     <meta name="theme-color" content="#061a2e" />
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <link rel="sitemap" href={url('/sitemap-index.xml')} />
@@ -53,6 +64,7 @@ const organization = {
     <link rel="preload" href={displayUrl} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={t.dateLocale.replace('-', '_')} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -65,7 +77,7 @@ const organization = {
     <slot name="head" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{t.header.skip}</a>
     <Header overlay={overlayHeader} />
     <main id="main">
       <slot />
@@ -73,12 +85,12 @@ const organization = {
     <Footer />
 
     <div class="gauge" aria-hidden="true">
-      <span class="gauge__label">Depth</span>
+      <span class="gauge__label">{t.header.depth}</span>
       <span class="gauge__track"><span class="gauge__fill" data-gauge-fill></span></span>
       <span class="gauge__value"><span data-gauge>0</span> m</span>
     </div>
 
-    <a class="wa-fab" href={whatsappLink()} aria-label="Chat with us on WhatsApp">
+    <a class="wa-fab" href={whatsappLink(t.wa.hello, lang)} aria-label={t.wa.fab}>
       <Icon name="whatsapp" />
     </a>
 
