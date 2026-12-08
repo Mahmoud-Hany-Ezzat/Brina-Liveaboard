@@ -1,6 +1,9 @@
 ---
 import { site, whatsappLink } from '../data/site';
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
+import logoBlue from '../assets/brand/brina-logo.png';
+import logoWhite from '../assets/brand/brina-logo-white.png';
 
 interface Props { overlay?: boolean }
 const { overlay = false } = Astro.props;
@@ -9,8 +12,8 @@ const path = Astro.url.pathname;
 <header class:list={['header', { 'header--overlay': overlay }]} data-header>
   <div class="container header__inner">
     <a href="/" class="logo" aria-label="Brina 1, home">
-      <span class="logo__mark">Brina<span class="logo__one">1</span></span>
-      <span class="logo__sub">M/Y · Sharm el Sheikh</span>
+      <Image src={logoWhite} alt="" class="logo__img logo__img--white" width={140} densities={[1, 2]} loading="eager" />
+      <Image src={logoBlue} alt="" class="logo__img logo__img--blue" width={140} densities={[1, 2]} loading="eager" />
     </a>
 
     <nav class="nav" id="site-nav" aria-label="Main">
@@ -97,21 +100,12 @@ const path = Astro.url.pathname;
   .header--overlay.is-scrolled { border-color: transparent; }
   .header__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); }
 
-  .logo { display: grid; line-height: 1; text-decoration: none; }
-  .logo__mark { display: flex; align-items: center; font-family: var(--font-display); font-size: 1.65rem; font-weight: 800; letter-spacing: -0.045em; }
-  .logo__one {
-    display: inline-grid;
-    place-items: center;
-    width: 1.05em;
-    height: 1.05em;
-    margin-left: 0.12em;
-    font-size: 0.8em;
-    letter-spacing: 0;
-    color: var(--white);
-    background: var(--dolphin);
-    border-radius: 2px;
-  }
-  .logo__sub { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; margin-top: 0.3rem; }
+  .logo { display: block; text-decoration: none; }
+  .logo :global(.logo__img) { display: block; width: auto; height: 54px; }
+  /* White mark on dark bars (overlay header, open menu), blue on the light bar. */
+  .logo :global(.logo__img--white) { display: none; }
+  .header--overlay .logo :global(.logo__img--blue), .is-open .logo :global(.logo__img--blue) { display: none; }
+  .header--overlay .logo :global(.logo__img--white), .is-open .logo :global(.logo__img--white) { display: block; }
 
   .nav { display: flex; align-items: center; gap: var(--space-8); }
   .nav ul { display: flex; gap: var(--space-6); list-style: none; padding: 0; }

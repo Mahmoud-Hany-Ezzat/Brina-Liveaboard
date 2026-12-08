@@ -2,12 +2,15 @@
 import { site, whatsappLink } from '../data/site';
 import Icon from './Icon.astro';
 import Contours from './Contours.astro';
+import { Image } from 'astro:assets';
+import logoWhite from '../assets/brand/brina-logo-white.png';
 const year = new Date().getFullYear();
 ---
 <footer class="footer">
   <Contours rings={16} seed={4} cx={0.15} cy={0.9} class="footer__contours" />
   <div class="container footer__grid">
     <div class="footer__intro">
+      <Image src={logoWhite} alt="VIP Brina Liveaboard, Sharm El Sheikh" class="footer__logo" width={200} densities={[1, 2]} />
       <p class="mono footer__coords">27°55′N · 34°20′E · Home port Sharm el Sheikh</p>
       <p class="footer__pitch">A 31 m liveaboard for up to 20 divers, run by {site.company} since {site.founded}.</p>
     </div>
@@ -44,6 +47,7 @@ const year = new Date().getFullYear();
   .footer :global(.footer__contours) { color: rgb(60 196 214 / 0.12); }
   .footer__grid { display: grid; gap: var(--space-8); grid-template-columns: 2fr 1fr 1.2fr; }
   @media (max-width: 800px) { .footer__grid { grid-template-columns: 1fr 1fr; } .footer__intro { grid-column: 1 / -1; } }
+  .footer :global(.footer__logo) { width: auto; height: 96px; margin-bottom: var(--space-6); }
   .footer__coords { color: var(--lagoon); margin-bottom: var(--space-4); }
   .footer__pitch { font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; color: var(--paper); max-width: 22ch; }
   .footer__title { color: var(--paper); opacity: 0.6; margin-bottom: var(--space-4); }

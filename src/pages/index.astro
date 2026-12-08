@@ -9,11 +9,11 @@ import { itinerary, sites } from '../data/itinerary';
 import { posts } from '../data/instagram';
 import { getUpcoming } from '../lib/schedule';
 
-import hero from '../assets/dive/itinerary-1.jpg';
-import exterior from '../assets/boat/exterior-2.jpg';
-import saloon from '../assets/boat/saloon-1.jpg';
-import cabin from '../assets/cabins/double.jpg';
-import deck from '../assets/boat/deck.jpg';
+import hero from '../assets/boat/broadside.jpg';
+import exterior from '../assets/boat/at-dock.jpg';
+import saloon from '../assets/boat/saloon-refit.jpg';
+import cabin from '../assets/cabins/double-refit.jpg';
+import deck from '../assets/boat/bow-lounge.jpg';
 import ras from '../assets/dive/ras-mohammed.jpg';
 import thistlegorm from '../assets/dive/thistlegorm.jpg';
 import reef from '../assets/dive/reef.jpg';
@@ -61,11 +61,11 @@ const onboard = [
     <div class="hero__media">
       <Image
         src={hero}
-        alt="Divers in Brina 1's tender heading out to a dive site off the Sinai coast"
+        alt="M/Y Brina 1 broadside on deep blue water"
         widths={[640, 960, 1280, 1920, 2560]}
         sizes="100vw"
         format="webp"
-        quality={70}
+        quality={84}
         loading="eager"
         fetchpriority="high"
       />
@@ -118,8 +118,8 @@ const onboard = [
         </dl>
       </div>
       <figure class="intro__fig" data-reveal="curtain">
-        <Image src={exterior} alt="Brina 1 at anchor in turquoise water" widths={[480, 720, 960]} sizes="(max-width: 900px) 100vw, 42vw" format="webp" quality={72} />
-        <figcaption class="mono">Fig. 01 · M/Y Brina 1 at anchor</figcaption>
+        <Image src={exterior} alt="Brina 1 moored in clear turquoise water" widths={[480, 720, 960]} sizes="(max-width: 900px) 100vw, 42vw" format="webp" quality={72} />
+        <figcaption class="mono">Fig. 01 · M/Y Brina 1 alongside</figcaption>
       </figure>
     </div>
   </section>
@@ -141,12 +141,12 @@ const onboard = [
           <figcaption class="mono">Saloon · refitted 2022</figcaption>
         </figure>
         <figure class="ob ob--b zoom-img" data-reveal="curtain" style="--i: 1">
-          <Image src={cabin} alt="Double cabin with private bathroom" widths={[360, 600]} sizes="(max-width: 1000px) 50vw, 25vw" format="webp" quality={72} />
+          <Image src={cabin} alt="Refitted double cabin with wood panelling" widths={[360, 600]} sizes="(max-width: 1000px) 50vw, 25vw" format="webp" quality={72} />
           <figcaption class="mono">Double cabin</figcaption>
         </figure>
         <figure class="ob ob--c zoom-img" data-reveal="curtain" style="--i: 2">
-          <Image src={deck} alt="Sun deck with sofas and sunbeds" widths={[360, 600]} sizes="(max-width: 1000px) 50vw, 25vw" format="webp" quality={72} />
-          <figcaption class="mono">Sun deck</figcaption>
+          <Image src={deck} alt="Cushioned lounge on the bow" widths={[360, 600]} sizes="(max-width: 1000px) 50vw, 25vw" format="webp" quality={72} />
+          <figcaption class="mono">Bow lounge</figcaption>
         </figure>
 
         <ol class="points" data-stagger>
@@ -269,10 +269,12 @@ const onboard = [
   /* Hero --------------------------------------------------------------- */
   .hero { position: relative; min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; color: var(--paper); background: var(--abyss); isolation: isolate; overflow: hidden; }
   .hero__media { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
-  .hero__media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .hero__media :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 85%; }
   .hero__shade {
     position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(180deg, rgb(11 37 69 / 0.6) 0%, rgb(11 37 69 / 0) 30%, rgb(11 37 69 / 0.25) 55%, rgb(11 37 69 / 0.95) 100%);
+    background:
+      linear-gradient(180deg, rgb(11 37 69 / 0.55) 0%, rgb(11 37 69 / 0) 25%, rgb(11 37 69 / 0.35) 50%, rgb(11 37 69 / 0.95) 100%),
+      linear-gradient(90deg, rgb(11 37 69 / 0.7) 0%, rgb(11 37 69 / 0.25) 55%, rgb(11 37 69 / 0) 80%);
   }
   .hero__top { display: flex; justify-content: space-between; padding-top: calc(var(--header-h) + var(--space-4)); color: #d5e0e2; }
   .hero__body { align-self: end; display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--space-6) var(--space-12); align-items: end; padding-bottom: var(--space-8); }
@@ -305,7 +307,7 @@ const onboard = [
 
   @media (prefers-reduced-motion: no-preference) {
     .hero__media :global(img) { animation: drift 26s var(--ease-in-out) infinite alternate; }
-    @keyframes drift { from { transform: scale(1.05); } to { transform: scale(1.15) translate(-1.5%, -1%); } }
+    @keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.07) translate(-1%, -0.5%); } }
     .hero__letters > span { animation: rise 1.2s var(--ease-out) both; animation-delay: calc(0.1s + var(--d) * 0.06s); }
     @keyframes rise { from { opacity: 0; transform: translateY(0.5em) rotate(4deg); } }
     .hero__line, .hero__aside, .hero__top { animation: fade-up 1s var(--ease-out) 0.55s both; }

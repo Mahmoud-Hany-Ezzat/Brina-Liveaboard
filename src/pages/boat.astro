@@ -7,33 +7,33 @@ import Icon from '../components/Icon.astro';
 import { whatsappLink } from '../data/site';
 import { specs, cabins, cabinAmenities, decks, included, extras } from '../data/boat';
 
-import hero from '../assets/boat/hero.jpg';
+import hero from '../assets/boat/underway.jpg';
 import deckPlan from '../assets/boat/deck-plan.jpg';
+import broadside from '../assets/boat/broadside.jpg';
+import atDock from '../assets/boat/at-dock.jpg';
+import harbour from '../assets/boat/harbour.jpg';
 import exterior2 from '../assets/boat/exterior-2.jpg';
-import exterior3 from '../assets/boat/exterior-3.jpg';
+import bowLounge from '../assets/boat/bow-lounge.jpg';
+import upperNight from '../assets/boat/upper-deck-night.jpg';
 import deck from '../assets/boat/deck.jpg';
-import saloon1 from '../assets/boat/saloon-1.jpg';
-import saloon2 from '../assets/boat/saloon-2.jpg';
-import saloon3 from '../assets/boat/saloon-3.jpg';
-import cDouble from '../assets/cabins/double.jpg';
-import cDouble2 from '../assets/cabins/double-2.jpg';
-import c3 from '../assets/cabins/cabin-3.jpg';
-import c4 from '../assets/cabins/cabin-4.jpg';
-import c5 from '../assets/cabins/cabin-5.jpg';
+import saloon from '../assets/boat/saloon-refit.jpg';
+import bar from '../assets/boat/bar.jpg';
+import cDouble from '../assets/cabins/double-refit.jpg';
+import cTwin from '../assets/cabins/twin-refit.jpg';
 import bath from '../assets/cabins/bathroom.jpg';
 
 const gallery = [
+  { src: broadside, alt: 'Brina 1 broadside on deep blue water' },
+  { src: atDock, alt: 'Brina 1 moored in clear turquoise water' },
   { src: exterior2, alt: 'Brina 1 at anchor in turquoise water' },
-  { src: exterior3, alt: 'Brina 1 from the bow' },
+  { src: harbour, alt: 'Brina 1 in harbour on an overcast day' },
+  { src: saloon, alt: 'Refitted saloon with sofas and dining tables' },
+  { src: bar, alt: 'Coffee and tea station in the saloon' },
+  { src: bowLounge, alt: 'Cushioned lounge on the bow' },
+  { src: upperNight, alt: 'Upper deck lounge with beanbags at night' },
   { src: deck, alt: 'Sun deck with sofas and sunbeds' },
-  { src: saloon1, alt: 'Saloon and lounge' },
-  { src: saloon2, alt: 'Dining area in the saloon' },
-  { src: saloon3, alt: 'Saloon seating' },
-  { src: cDouble, alt: 'Double cabin' },
-  { src: cDouble2, alt: 'Double cabin, second view' },
-  { src: c3, alt: 'Guest cabin' },
-  { src: c4, alt: 'Twin cabin' },
-  { src: c5, alt: 'Guest cabin detail' },
+  { src: cDouble, alt: 'Refitted double cabin with wood panelling' },
+  { src: cTwin, alt: 'Refitted twin cabin by the window' },
   { src: bath, alt: 'Private cabin bathroom with shower' },
 ];
 
@@ -48,11 +48,11 @@ const jsonLd = {
 <Base
   title="The Boat"
   description="M/Y Brina 1: 31 m wooden liveaboard with 10 en-suite cabins for 20 guests, Nitrox, two RIB tenders and a refitted saloon. Full specs, cabins and deck plan."
-  image={exterior2}
+  image={broadside}
   overlayHeader
   jsonLd={jsonLd}
 >
-  <PageHero image={hero} alt="Brina 1 at anchor off the Sinai desert coast" eyebrow="M/Y Brina 1" title={'The <em class="accent">boat</em>'} lead="31 metres, ten en-suite cabins, twenty guests. Comfortable, well kept, and laid out around the diving." meta={['LOA 31 m', '10 cabins', 'Nitrox on board', '2 RIB tenders', 'Refit 2021–22']} />
+  <PageHero image={hero} alt="Brina 1 under way, seen head-on" eyebrow="M/Y Brina 1" title={'The <em class="accent">boat</em>'} lead="31 metres, ten en-suite cabins, twenty guests. Comfortable, well kept, and laid out around the diving." meta={['LOA 31 m', '10 cabins', 'Nitrox on board', '2 RIB tenders', 'Refit 2021–22']} />
 
   <section class="section">
     <div class="container">
