@@ -1,0 +1,38 @@
+---
+// Dark title band for pages without a hero photo. Pair with <Base overlayHeader>.
+import Contours from './Contours.astro';
+interface Props {
+  eyebrow?: string;
+  /** May contain <span class="accent"> for the highlighted word. */
+  title: string;
+  lead?: string;
+  seed?: number;
+}
+const { eyebrow, title, lead, seed = 3 } = Astro.props;
+---
+<section class="phead">
+  <Contours rings={16} seed={seed} cx={0.82} cy={0.35} class="phead__lines" />
+  <div class="container phead__inner">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1 set:html={title} />
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .phead { position: relative; isolation: isolate; overflow: hidden; background: var(--abyss); color: var(--paper); }
+  .phead :global(.phead__lines) { color: rgb(60 196 214 / 0.14); }
+  .phead__inner { display: grid; gap: var(--space-6); justify-items: start; padding-block: calc(var(--header-h) + clamp(3rem, 2rem + 5vw, 7rem)) clamp(3rem, 2rem + 4vw, 5.5rem); }
+  .phead .eyebrow { color: var(--lagoon); }
+  .phead h1 { max-width: 15ch; font-size: clamp(3rem, 1.4rem + 6vw, 7.5rem); line-height: 0.9; letter-spacing: -0.055em; }
+  .phead :global(.accent) { color: var(--lagoon); }
+  .phead .lead { color: #b9cad1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .phead__inner > * { animation: phead-in 1s var(--ease-out) both; }
+    .phead__inner > :nth-child(2) { animation-delay: 0.08s; }
+    .phead__inner > :nth-child(3) { animation-delay: 0.16s; }
+    .phead__inner > :nth-child(n+4) { animation-delay: 0.24s; }
+    @keyframes phead-in { from { opacity: 0; transform: translateY(28px); } }
+  }
+</style>

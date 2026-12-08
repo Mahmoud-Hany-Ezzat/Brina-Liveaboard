@@ -1,0 +1,42 @@
+---
+// Bathymetric contour lines, generated at build time. Pure SVG, no JS shipped.
+interface Props {
+  rings?: number;
+  seed?: number;
+  class?: string;
+  /** Centre of the "reef" as a fraction of the viewBox. */
+  cx?: number;
+  cy?: number;
+}
+const { rings = 14, seed = 1, class: cls, cx = 0.7, cy = 0.45 } = Astro.props;
+
+const W = 1600;
+const H = 1000;
+const steps = 56;
+const paths: string[] = [];
+for (let r = 1; r <= rings; r++) {
+  const base = r * 62;
+  const pts: string[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const a = (i / steps) * Math.PI * 2;
+    const wobble =
+      Math.sin(a * 3 + seed + r * 0.35) * 0.09 +
+      Math.sin(a * 5 - seed * 1.7 + r * 0.2) * 0.05 +
+      Math.cos(a * 2 + seed * 0.6) * 0.07;
+    const rad = base * (1 + wobble);
+    const x = cx * W + Math.cos(a) * rad * 1.45;
+    const y = cy * H + Math.sin(a) * rad;
+    pts.push(`${i ? 'L' : 'M'}${x.toFixed(0)} ${y.toFixed(0)}`);
+  }
+  paths.push(pts.join('') + 'Z');
+}
+---
+<svg class:list={['contours', cls]} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  {paths.map((d, i) => (
+    <path d={d} fill="none" stroke="currentColor" stroke-width={i % 5 === 4 ? 1.6 : 0.8} />
+  ))}
+</svg>
+
+<style>
+  .contours { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+</style>

@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  eyebrow?: string;
+  /** May contain <em class="accent"> for the highlighted word. */
+  title: string;
+  lead?: string;
+  tall?: boolean;
+  /** Short mono facts shown in a strip along the bottom edge. */
+  meta?: string[];
+}
+const { image, alt, eyebrow, title, lead, tall = false, meta = [] } = Astro.props;
+---
+<section class:list={['phero', { 'phero--tall': tall }]}>
+  <div class="phero__media">
+    <Image
+      src={image}
+      alt={alt}
+      class="phero__img"
+      widths={[640, 960, 1280, 1920, 2560]}
+      sizes="100vw"
+      format="webp"
+      quality={70}
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+  <div class="phero__shade"></div>
+  <div class="container phero__content">
+    {eyebrow && <p class="eyebrow phero__in" style="--d: 0">{eyebrow}</p>}
+    <h1 class="phero__in" style="--d: 1" set:html={title} />
+    {lead && <p class="phero__lead phero__in" style="--d: 2">{lead}</p>}
+    <div class="phero__in phero__slot" style="--d: 3"><slot /></div>
+  </div>
+  {meta.length > 0 && (
+    <div class="phero__meta phero__in" style="--d: 4">
+      <ul class="container mono">
+        {meta.map((m) => <li>{m}</li>)}
+      </ul>
+    </div>
+  )}
+  <slot name="after" />
+</section>
+<div id="after-hero"></div>
+
+<style>
+  .phero { position: relative; min-height: 70vh; display: grid; grid-template-rows: 1fr auto; color: var(--paper); isolation: isolate; overflow: hidden; background: var(--abyss); }
+  .phero--tall { min-height: 100svh; }
+  .phero__media { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+  .phero__img { width: 100%; height: 100%; object-fit: cover; }
+  .phero__shade {
+    position: absolute; inset: 0; z-index: -1;
+    background:
+      linear-gradient(180deg, rgb(11 37 69 / 0.55) 0%, rgb(11 37 69 / 0) 28%, rgb(11 37 69 / 0.15) 50%, rgb(11 37 69 / 0.9) 100%),
+      linear-gradient(90deg, rgb(11 37 69 / 0.5) 0%, rgb(11 37 69 / 0) 60%);
+  }
+  .phero__content { align-self: end; padding-block: calc(var(--header-h) + var(--space-12)) var(--space-12); display: grid; gap: var(--space-6); justify-items: start; }
+  .phero .eyebrow { color: var(--lagoon); }
+  .phero h1 { max-width: 14ch; font-size: clamp(3.25rem, 1.4rem + 7vw, 8.5rem); line-height: 0.9; letter-spacing: -0.05em; }
+  .phero__lead { font-size: var(--fs-lg); line-height: 1.5; max-width: 50ch; color: #e3e9ea; }
+  .phero__slot:empty { display: none; }
+
+  .phero__meta { border-top: 1px solid rgb(245 248 250 / 0.2); }
+  .phero__meta ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-8); padding-block: var(--space-4); color: #cfdadd; }
+  .phero__meta li { display: inline-flex; align-items: center; gap: 0.6em; }
+  .phero__meta li + li::before { content: ''; width: 5px; height: 5px; background: var(--dolphin); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Slow drift on the photo. */
+    .phero__img { animation: kenburns 24s var(--ease-in-out) infinite alternate; transform-origin: 60% 50%; }
+    @keyframes kenburns { from { transform: scale(1.04); } to { transform: scale(1.14) translate(-1.5%, -1%); } }
+
+    .phero__in { animation: hero-in 1.1s var(--ease-out) both; animation-delay: calc(0.1s + var(--d, 0) * 0.12s); }
+    @keyframes hero-in { from { opacity: 0; transform: translateY(36px); } }
+  }
+</style>

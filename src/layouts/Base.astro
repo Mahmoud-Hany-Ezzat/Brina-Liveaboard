@@ -1,0 +1,239 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource/instrument-sans/latin-400.css';
+import '@fontsource/instrument-sans/latin-500.css';
+import '@fontsource/instrument-sans/latin-600.css';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import displayUrl from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import bodyUrl from '@fontsource/instrument-sans/files/instrument-sans-latin-400-normal.woff2?url';
+import { getImage } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { site, whatsappLink } from '../data/site';
+import ogDefault from '../assets/boat/exterior-2.jpg';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: ImageMetadata;
+  overlayHeader?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+const { title, description = site.description, image = ogDefault, overlayHeader = false, jsonLd } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const fullTitle = title === site.name ? `${site.name} — ${site.tagline}` : `${title} | ${site.name} Liveaboard`;
+const og = await getImage({ src: image, width: 1200, format: 'jpg', quality: 80 });
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'TravelAgency',
+  name: site.company,
+  url: site.url,
+  foundingDate: String(site.founded),
+  areaServed: 'Red Sea, Egypt',
+  sameAs: [site.social.instagram, site.social.facebook],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#061a2e" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href={bodyUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={displayUrl} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={`${site.name} Liveaboard`} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(og.src, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(organization)} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header overlay={overlayHeader} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <div class="gauge" aria-hidden="true">
+      <span class="gauge__label">Depth</span>
+      <span class="gauge__track"><span class="gauge__fill" data-gauge-fill></span></span>
+      <span class="gauge__value"><span data-gauge>0</span> m</span>
+    </div>
+
+    <a class="wa-fab" href={whatsappLink()} aria-label="Chat with us on WhatsApp">
+      <Icon name="whatsapp" />
+    </a>
+
+    <script>
+      // Scroll reveals + number count-up. One observer, no library.
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const countUp = (el: HTMLElement) => {
+        const target = Number(el.dataset.count);
+        if (reduce || !target) return;
+        const t0 = performance.now();
+        const dur = 1400;
+        const tick = (t: number) => {
+          const p = Math.min((t - t0) / dur, 1);
+          el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+      const pending = new Set<HTMLElement>();
+      const reveal = (el: HTMLElement) => {
+        if (!pending.delete(el)) return;
+        el.classList.add('is-in');
+        el.querySelectorAll<HTMLElement>('[data-count]').forEach(countUp);
+        if (el.dataset.count) countUp(el);
+        io.unobserve(el);
+      };
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) if (e.isIntersecting) reveal(e.target as HTMLElement);
+        },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+      );
+      // Split [data-words] headings into masked words (text nodes only, markup kept).
+      document.querySelectorAll<HTMLElement>('[data-words]').forEach((el) => {
+        let n = 0;
+        const walk = (node: Node) => {
+          for (const child of [...node.childNodes]) {
+            if (child.nodeType === 3) {
+              const frag = document.createDocumentFragment();
+              for (const part of (child.textContent ?? '').split(/(\s+)/)) {
+                if (!part) continue;
+                if (/^\s+$/.test(part)) { frag.append(part); continue; }
+                const w = document.createElement('span');
+                w.className = 'w';
+                const inner = document.createElement('span');
+                inner.style.setProperty('--w', String(n++));
+                inner.textContent = part;
+                w.append(inner);
+                frag.append(w);
+              }
+              child.replaceWith(frag);
+            } else if (child.nodeType === 1) walk(child);
+          }
+        };
+        walk(el);
+      });
+      document.querySelectorAll<HTMLElement>('[data-reveal], [data-stagger], [data-count], [data-words]').forEach((el) => {
+        pending.add(el);
+        io.observe(el);
+      });
+      // Safety net: anything already scrolled past (fast fling, anchor jump) shows at once.
+      const sweep = () => {
+        for (const el of pending) if (el.getBoundingClientRect().top < innerHeight * 0.9) reveal(el);
+      };
+
+      // Depth gauge: page scroll mapped to 0-30 m, roughly the Thistlegorm's deck depth.
+      const gauge = document.querySelector<HTMLElement>('[data-gauge]');
+      const fill = document.querySelector<HTMLElement>('[data-gauge-fill]');
+      let ticking = false;
+      const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const max = document.documentElement.scrollHeight - innerHeight;
+          const p = max > 0 ? Math.min(scrollY / max, 1) : 0;
+          if (gauge) gauge.textContent = String(Math.round(p * 30));
+          fill?.style.setProperty('--p', String(p));
+          document.documentElement.classList.toggle('is-deep', scrollY > innerHeight * 0.6);
+          if (pending.size) sweep();
+          ticking = false;
+        });
+      };
+      addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    </script>
+    <style>
+      .wa-fab {
+        position: fixed;
+        right: 1.25rem;
+        bottom: 1.25rem;
+        z-index: 40;
+        display: grid;
+        place-items: center;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: #25d366;
+        color: #fff;
+        isolation: isolate;
+        box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
+        transition: transform 0.2s;
+      }
+      .wa-fab:hover { transform: scale(1.08); }
+      .wa-fab::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: #25d366;
+        z-index: -1;
+        animation: wa-pulse 2.8s var(--ease-out) infinite;
+      }
+      @keyframes wa-pulse { 0% { transform: scale(1); opacity: 0.55; } 70%, 100% { transform: scale(1.7); opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { .wa-fab::before { animation: none; } }
+      .wa-fab :global(svg) { width: 30px; height: 30px; }
+
+      /* Depth gauge, wide screens only */
+      .gauge {
+        position: fixed;
+        left: 1.1rem;
+        top: 50%;
+        z-index: 40;
+        display: none;
+        justify-items: center;
+        gap: 0.6rem;
+        translate: 0 -50%;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        opacity: 0;
+        padding: 0.7rem 0.35rem;
+        border-radius: 999px;
+        background: rgb(245 248 250 / 0.88);
+        backdrop-filter: blur(6px);
+        transition: opacity 0.4s;
+      }
+      :global(.is-deep) .gauge { opacity: 1; }
+      @media (min-width: 1360px) { .gauge { display: grid; } }
+      .gauge__label { writing-mode: vertical-rl; rotate: 180deg; }
+      .gauge__track {
+        position: relative;
+        width: 7px;
+        height: 160px;
+        background: repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 16px);
+        border-inline: 1px solid currentColor;
+      }
+      .gauge__fill {
+        position: absolute;
+        inset: 0;
+        background: var(--dolphin);
+        transform-origin: top;
+        transform: scaleY(var(--p, 0));
+      }
+      .gauge__value { font-weight: 600; font-variant-numeric: tabular-nums; }
+    </style>
+  </body>
+</html>

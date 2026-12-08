@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { whatsappLink } from '../data/site';
+import { itinerary, sites } from '../data/itinerary';
+
+import hero from '../assets/dive/reef.jpg';
+import ras from '../assets/dive/ras-mohammed.jpg';
+import thistlegorm from '../assets/dive/thistlegorm.jpg';
+import tiran from '../assets/dive/reef.jpg';
+import abuNuhas from '../assets/dive/itinerary-2.jpg';
+import dolphins from '../assets/dive/itinerary-3.jpg';
+
+const images = [
+  { src: ras, alt: 'Turquoise lagoon at Ras Mohammed National Park' },
+  { src: thistlegorm, alt: 'Bow of the SS Thistlegorm wreck' },
+  { src: tiran, alt: 'Coral reef with schools of anthias' },
+  { src: abuNuhas, alt: 'Divers kitting up on the dive deck of Brina 1' },
+  { src: dolphins, alt: 'Sinai coastline seen from the deck of Brina 1' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristTrip',
+  name: `${itinerary.name} liveaboard from ${itinerary.port}`,
+  description: itinerary.summary,
+  touristType: 'Scuba divers',
+  itinerary: {
+    '@type': 'ItemList',
+    itemListElement: sites.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name })),
+  },
+};
+---
+<Base
+  title="Classic North Itinerary"
+  description="Classic North liveaboard from Sharm el Sheikh: Ras Mohammed, SS Thistlegorm, Straits of Tiran and the Abu Nuhas wrecks, aboard M/Y Brina 1."
+  image={ras}
+  overlayHeader
+  jsonLd={jsonLd}
+>
+  <PageHero image={hero} alt="Coral reef with schools of anthias in the northern Red Sea" eyebrow={`${itinerary.departs} · ${itinerary.port}`} title={`The <em class="accent">${itinerary.name}</em>`} lead={itinerary.summary} meta={['7 nights', 'Up to 3 dives a day', '5 areas', 'Reefs & wrecks']} />
+
+  <section class="section">
+    <div class="container">
+      <ol class="sites">
+        {sites.map((s, i) => (
+          <li class="site">
+            <div class="site__media zoom-img" data-reveal={i % 2 ? 'right' : 'left'}><span class="site__num">{String(i + 1).padStart(2, '0')}</span><Image src={images[i].src} alt={images[i].alt} widths={[480, 800]} sizes="(max-width: 900px) 100vw, 45vw" format="webp" quality={72} /></div>
+            <div class="stack" data-reveal>
+              <p class="eyebrow">{s.area}</p>
+              <h2>{s.name}</h2>
+              <p class="site__tags"><span class="badge">{s.type}</span><span class="mono site__log">{s.log}</span></p>
+              <p class="lead">{s.highlight}</p>
+              <ul class="site__dives">{s.dives.map((d) => <li>{d}</li>)}</ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <aside class="note" data-reveal>
+        <p>{itinerary.note}</p>
+        <a class="btn btn--cta" href={whatsappLink('Hello! I would like to plan a Classic North trip on Brina 1.')}><Icon name="whatsapp" /> Plan your week</a>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sites { list-style: none; padding: 0; display: grid; gap: var(--space-16); }
+  .site { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12); align-items: center; }
+  .site:nth-child(even) .site__media { order: 2; }
+  .site__media { position: relative; border-radius: var(--radius-sm); }
+  .site__num { position: absolute; z-index: 1; left: var(--space-4); bottom: var(--space-2); font-family: var(--font-display); font-weight: 800; font-size: clamp(4rem, 2rem + 6vw, 8rem); letter-spacing: -0.06em; color: var(--paper); line-height: 0.8; }
+  .site__tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+  .site__log { color: var(--dolphin); }
+  .site__dives { list-style: none; padding: 0; border-top: 1.5px solid var(--ink); }
+  .site__dives li { padding-block: var(--space-2); border-bottom: 1px solid var(--line); font-weight: 500; }
+  .site img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-sm); }
+  .site h2 { font-size: clamp(2rem, 1.2rem + 2.5vw, 3.25rem); }
+  @media (max-width: 900px) { .site { grid-template-columns: 1fr; gap: var(--space-6); } .site:nth-child(even) .site__media { order: 0; } }
+  .note { margin-top: var(--space-16); padding: var(--space-8); background: var(--abyss); color: var(--paper); border-radius: var(--radius-sm); font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: center; justify-content: space-between; }
+  .note p { max-width: 60ch; }
+</style>

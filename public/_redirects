@@ -1,0 +1,15 @@
+# Cloudflare Pages redirects from the old WordPress URLs
+/brina1/                              /boat/          301
+/brina1                               /boat/          301
+/booking-brina-1/                     /schedule/      301
+/booking-brina-1                      /schedule/      301
+/contact-us/                          /contact/       301
+/contact-us                           /contact/       301
+/who-we-are/                          /               301
+/blog/                                /               301
+/events/*                             /               301
+/events_category/*                    /               301
+/lyra/                                /               301
+/booking-lyra/                        /               301
+/wp-admin/*                           /               301
+/wp-login.php                         /               301

@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Page not found" overlayHeader>
+  <PageHead eyebrow="Error 404 · No bottom found" title={'Nothing down <span class="accent">here</span>'} lead="This page doesn't exist, or it moved when the site was rebuilt." seed={11}>
+    <a class="btn btn--lagoon" href="/">Back to the surface <Icon name="arrow" /></a>
+  </PageHead>
+</Base>

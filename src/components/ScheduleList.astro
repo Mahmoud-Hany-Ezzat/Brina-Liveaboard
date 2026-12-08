@@ -1,0 +1,89 @@
+---
+import type { Departure } from '../lib/schedule';
+import { whatsappLink } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props { departures: Departure[]; limit?: number }
+const { departures, limit } = Astro.props;
+const list = limit ? departures.slice(0, limit) : departures;
+
+const fmt = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const addDays = (d: Date, n: number) => new Date(d.getTime() + n * 864e5);
+const label = { available: 'Available', 'on-hold': 'On hold', booked: 'Chartered' } as const;
+
+// Group by month for scanning.
+const groups = new Map<string, Departure[]>();
+for (const d of list) {
+  const key = d.date.toLocaleString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  groups.set(key, [...(groups.get(key) ?? []), d]);
+}
+---
+{list.length === 0 ? (
+  <div class="empty card card__body">
+    <h3>Next season's dates are being finalised</h3>
+    <p class="muted">Message us for the newest calendar and full-charter prices. We usually reply within a day.</p>
+    <a class="btn btn--cta" href={whatsappLink('Hello! Could you send me the next season dates and prices for Brina 1?')}>
+      <Icon name="whatsapp" /> Ask for dates
+    </a>
+  </div>
+) : (
+  <div class="sched">
+    <ul class="legend" aria-label="Legend">
+      <li><span class="dot dot--available"></span> Available</li>
+      <li><span class="dot dot--on-hold"></span> On hold (may free up)</li>
+      <li><span class="dot dot--booked"></span> Chartered</li>
+    </ul>
+    {[...groups].map(([month, deps]) => (
+      <section class="month">
+        <h3>{month}</h3>
+        <ul data-stagger>
+          {deps.map((d) => (
+            <li class:list={['row', `row--${d.status}`]}>
+              <span class="row__dates">
+                <time datetime={d.iso}>{fmt.format(d.date)}</time>
+                <span class="muted"> → {fmt.format(addDays(d.date, 7))}</span>
+              </span>
+              <span class="row__meta">
+                {d.season === 'low' && <span class="badge">Low season</span>}
+                <span class="status"><span class:list={['dot', `dot--${d.status}`]}></span>{label[d.status]}</span>
+              </span>
+              {d.status !== 'booked' ? (
+                <a class="btn btn--dark row__cta" href={whatsappLink(`Hello! Is Brina 1 available for the week of ${fmt.format(d.date)}?`)}>Enquire</a>
+              ) : <span class="row__cta"></span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+)}
+
+<style>
+  .empty { display: grid; gap: var(--space-4); justify-items: start; max-width: 640px; border-top: 3px solid var(--dolphin); }
+  .legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); list-style: none; padding: 0; margin-bottom: var(--space-8); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-muted); }
+  .legend li { display: flex; align-items: center; gap: 0.6em; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+  .dot--available { background: var(--ok); }
+  .dot--on-hold { background: var(--warn); }
+  .dot--booked { background: var(--off); }
+  .month + .month { margin-top: var(--space-12); }
+  .month h3 { font-size: var(--fs-xl); margin-bottom: var(--space-4); }
+  .month ul { list-style: none; padding: 0; border-top: 1.5px solid var(--ink); }
+  .row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-2); border-bottom: 1px solid var(--line); transition: background-color 0.3s, padding 0.4s var(--ease-out); }
+  .row:not(.row--booked):hover { background: var(--c-surface); padding-inline: var(--space-4); }
+  .row__dates { font-family: var(--font-mono); font-size: var(--fs-sm); }
+  .row__dates time { font-weight: 600; }
+  .row--booked { color: var(--c-muted); }
+  .row--booked time { text-decoration: line-through; text-decoration-thickness: 1px; }
+  .row--available .dot { box-shadow: 0 0 0 0 rgb(20 147 107 / 0.5); animation: ping 2.4s infinite; }
+  @keyframes ping { 70%, 100% { box-shadow: 0 0 0 7px rgb(20 147 107 / 0); } }
+  @media (prefers-reduced-motion: reduce) { .row--available .dot { animation: none; } }
+  .row__meta { display: flex; align-items: center; gap: var(--space-3); }
+  .status { display: inline-flex; align-items: center; gap: 0.5em; font-size: var(--fs-sm); font-weight: 500; min-width: 7.5em; }
+  .row__cta { min-height: 40px; padding: 0.4rem 1rem; min-width: 6.5rem; }
+  @media (max-width: 640px) {
+    .row { grid-template-columns: 1fr auto; }
+    .row__cta { grid-column: 1 / -1; }
+    .row__dates .muted { display: block; }
+  }
+</style>

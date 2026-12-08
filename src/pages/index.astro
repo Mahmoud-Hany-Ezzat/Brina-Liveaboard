@@ -1,0 +1,435 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ScheduleList from '../components/ScheduleList.astro';
+import Contours from '../components/Contours.astro';
+import Icon from '../components/Icon.astro';
+import { site, whatsappLink } from '../data/site';
+import { itinerary, sites } from '../data/itinerary';
+import { posts } from '../data/instagram';
+import { getUpcoming } from '../lib/schedule';
+
+import hero from '../assets/dive/itinerary-1.jpg';
+import exterior from '../assets/boat/exterior-2.jpg';
+import saloon from '../assets/boat/saloon-1.jpg';
+import cabin from '../assets/cabins/double.jpg';
+import deck from '../assets/boat/deck.jpg';
+import ras from '../assets/dive/ras-mohammed.jpg';
+import thistlegorm from '../assets/dive/thistlegorm.jpg';
+import reef from '../assets/dive/reef.jpg';
+import diveDeck from '../assets/dive/itinerary-2.jpg';
+import coast from '../assets/dive/itinerary-3.jpg';
+
+const upcoming = await getUpcoming();
+
+const siteImages = [
+  { src: ras, alt: 'Lagoon at Ras Mohammed National Park' },
+  { src: thistlegorm, alt: 'Bow of the SS Thistlegorm' },
+  { src: reef, alt: 'Anthias over hard coral' },
+  { src: diveDeck, alt: 'Divers kitting up on the dive deck' },
+  { src: coast, alt: 'Sinai coastline from the deck' },
+];
+
+const ticker = [
+  'SS Thistlegorm · 1941',
+  'Shark & Yolanda',
+  'Jackson Reef',
+  'Giannis D · 1983',
+  'Carnatic · 1869',
+  'Thomas Canyon',
+  'Chrisoula K · 1981',
+  'Kimon M · 1978',
+  'Dolphin reef',
+];
+
+const specs = [
+  { count: 31, unit: 'm', label: 'Length overall' },
+  { count: 20, unit: '', label: 'Guests, max' },
+  { count: 10, unit: '', label: 'Cabins, all en-suite' },
+  { count: 3, unit: '/day', label: 'Dives, plus a night dive' },
+];
+
+const onboard = [
+  { title: 'Full charter only', text: 'No mixing with strangers. Your group books the whole boat and sets the pace.' },
+  { title: 'Dives that suit everyone', text: 'Famous sites, none of them demanding. Good for a first liveaboard and for photographers.' },
+  { title: 'Proper food', text: 'Cooked on board every day, buffet style. Tell us about vegetarians and allergies before you sail.' },
+];
+---
+<Base title={site.name} overlayHeader>
+  <!-- Hero ------------------------------------------------------------ -->
+  <section class="hero">
+    <div class="hero__media">
+      <Image
+        src={hero}
+        alt="Divers in Brina 1's tender heading out to a dive site off the Sinai coast"
+        widths={[640, 960, 1280, 1920, 2560]}
+        sizes="100vw"
+        format="webp"
+        quality={70}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="hero__shade"></div>
+
+    <div class="container hero__top mono">
+      <span>27°55′N · 34°20′E</span>
+      <span>Est. {site.founded}</span>
+    </div>
+
+    <div class="container hero__body">
+      <h1 class="hero__name">
+        <span class="hero__letters" aria-hidden="true">
+          {'Brina'.split('').map((l, i) => <span style={`--d: ${i}`}>{l}</span>)}
+          <span class="hero__one" style="--d: 5">1</span>
+        </span>
+        <span class="visually-hidden">Brina 1, Red Sea liveaboard from Sharm el Sheikh</span>
+      </h1>
+      <p class="hero__line">A week on the Red Sea's Classic North, out of Sharm el Sheikh.</p>
+      <div class="hero__aside">
+        <p>Ras Mohammed, the Thistlegorm and the Abu Nuhas wrecks. Seven nights on a 31 m yacht with room for 20 divers.</p>
+        <div class="actions">
+          <a class="btn btn--cta" href="/schedule/">See dates <Icon name="arrow" /></a>
+          <a class="btn btn--glass" href={whatsappLink()}><Icon name="whatsapp" /> Message us</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track mono">
+        {[0, 1].map(() => ticker.map((t) => <span>{t}</span>))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Logbook intro -------------------------------------------------- -->
+  <section class="section intro">
+    <div class="container intro__grid">
+      <div class="intro__text">
+        <p class="eyebrow">Logbook · Entry 01</p>
+        <h2 data-words>Twenty divers, ten cabins and a crew that has worked these reefs since <span class="accent">1998</span>.</h2>
+        <dl class="specs" data-stagger>
+          {specs.map((s) => (
+            <div class="specs__row">
+              <dt class="mono">{s.label}</dt>
+              <dd><span data-count={s.count}>{s.count}</span><small>{s.unit}</small></dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <figure class="intro__fig" data-reveal="curtain">
+        <Image src={exterior} alt="Brina 1 at anchor in turquoise water" widths={[480, 720, 960]} sizes="(max-width: 900px) 100vw, 42vw" format="webp" quality={72} />
+        <figcaption class="mono">Fig. 01 · M/Y Brina 1 at anchor</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- On board ------------------------------------------------------- -->
+  <section class="section section--tint onboard">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack">
+          <p class="eyebrow">On board</p>
+          <h2 data-words>Built for groups who want the boat to <span class="accent">themselves</span>.</h2>
+        </div>
+        <p class="lead" data-reveal>A refitted saloon, two sun decks, ten en-suite cabins and a dive deck laid out so three dives a day never feel like a rush.</p>
+      </div>
+
+      <div class="onboard__grid">
+        <figure class="ob ob--a zoom-img" data-reveal="curtain">
+          <Image src={saloon} alt="The refitted saloon aboard Brina 1" widths={[480, 800, 1100]} sizes="(max-width: 1000px) 100vw, 45vw" format="webp" quality={72} />
+          <figcaption class="mono">Saloon · refitted 2022</figcaption>
+        </figure>
+        <figure class="ob ob--b zoom-img" data-reveal="curtain" style="--i: 1">
+          <Image src={cabin} alt="Double cabin with private bathroom" widths={[360, 600]} sizes="(max-width: 1000px) 50vw, 25vw" format="webp" quality={72} />
+          <figcaption class="mono">Double cabin</figcaption>
+        </figure>
+        <figure class="ob ob--c zoom-img" data-reveal="curtain" style="--i: 2">
+          <Image src={deck} alt="Sun deck with sofas and sunbeds" widths={[360, 600]} sizes="(max-width: 1000px) 50vw, 25vw" format="webp" quality={72} />
+          <figcaption class="mono">Sun deck</figcaption>
+        </figure>
+
+        <ol class="points" data-stagger>
+          {onboard.map((p, i) => (
+            <li>
+              <span class="mono points__n">0{i + 1}</span>
+              <h3>{p.title}</h3>
+              <p class="muted">{p.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <p class="more"><a class="btn btn--dark" href="/boat/">Cabins, deck plan and specs <Icon name="arrow" /></a></p>
+    </div>
+  </section>
+
+  <!-- Dive log ------------------------------------------------------- -->
+  <section class="section section--dark divelog">
+    <Contours rings={18} seed={2} class="divelog__contours" />
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack">
+          <p class="eyebrow">Dive log · {itinerary.departs}</p>
+          <h2 data-words>Five areas. One <span class="accent">week</span>.</h2>
+        </div>
+        <p class="lead" data-reveal>{itinerary.summary}</p>
+      </div>
+
+      <ol class="log" data-stagger>
+        {sites.map((s, i) => (
+          <li>
+            <a class="log__row" href="/itinerary/">
+              <span class="mono log__n">{String(i + 1).padStart(2, '0')}</span>
+              <span class="log__name">
+                <span class="log__title">{s.name}</span>
+                <span class="log__dives">{s.dives.join(' · ')}</span>
+              </span>
+              <span class="mono log__meta">
+                <span>{s.area}</span>
+                <span class="log__fact">{s.log}</span>
+              </span>
+              <span class="badge">{s.type}</span>
+              <span class="log__thumb">
+                <Image src={siteImages[i].src} alt={siteImages[i].alt} widths={[240, 480]} sizes="240px" format="webp" quality={65} />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <p class="more"><a class="btn btn--lagoon" href="/itinerary/">The full route <Icon name="arrow" /></a></p>
+    </div>
+  </section>
+
+  <!-- Instagram ------------------------------------------------------ -->
+  <section class="section insta">
+    <div class="container">
+      <div class="insta__head">
+        <p class="eyebrow">From the boat</p>
+        <a class="insta__handle" href={site.social.instagram} target="_blank" rel="noopener" data-reveal>
+          {site.social.instagramHandle}<Icon name="arrow" />
+        </a>
+        <p class="lead" data-reveal>Surface intervals, night dives, the Thistlegorm's motorbikes. We post from the boat between dives.</p>
+      </div>
+
+      <ul class="insta__grid" data-stagger>
+        {posts.map((p) => (
+          <li>
+            <a class="tile" href={p.href} target="_blank" rel="noopener">
+              <Image src={p.image} alt={p.alt} widths={[320, 520, 800]} sizes="(max-width: 700px) 50vw, 33vw" format="webp" quality={68} />
+              <span class="tile__cap">
+                <Icon name="instagram" />
+                {p.caption && <span>{p.caption}</span>}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="more"><a class="btn btn--ghost" href={site.social.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> Follow on Instagram</a></p>
+    </div>
+  </section>
+
+  <!-- Dates ---------------------------------------------------------- -->
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack">
+          <p class="eyebrow">Departures · Saturdays</p>
+          <h2 data-words>Pick your <span class="accent">week</span>.</h2>
+        </div>
+        <p class="lead" data-reveal>Every trip leaves Sharm el Sheikh on a Saturday and books as a full charter, for dive clubs, agencies and groups of friends.</p>
+      </div>
+      <div data-reveal>
+        <ScheduleList departures={upcoming} limit={6} />
+      </div>
+      {upcoming.length > 6 && <p class="more"><a class="btn btn--dark" href="/schedule/">All dates <Icon name="arrow" /></a></p>}
+    </div>
+  </section>
+
+  <!-- CTA ------------------------------------------------------------ -->
+  <section class="cta">
+    <Contours rings={12} seed={7} cx={0.85} cy={0.6} class="cta__contours" />
+    <div class="container cta__inner">
+      <p class="mono cta__kicker">Up to 20 guests · Full charter</p>
+      <h2 class="cta__title" data-words>Bring your group. We'll handle the week.</h2>
+      <div class="cta__side">
+        <p>Send the week you want and how many divers. We reply with availability and a charter quote, usually within a day.</p>
+        <div class="actions">
+          <a class="btn btn--dark" href={whatsappLink()}><Icon name="whatsapp" /> Message on WhatsApp</a>
+          <a class="btn btn--ghost" href="/contact/">Other ways to reach us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .more { margin-top: var(--space-12); }
+
+  /* Hero --------------------------------------------------------------- */
+  .hero { position: relative; min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; color: var(--paper); background: var(--abyss); isolation: isolate; overflow: hidden; }
+  .hero__media { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+  .hero__media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .hero__shade {
+    position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgb(11 37 69 / 0.6) 0%, rgb(11 37 69 / 0) 30%, rgb(11 37 69 / 0.25) 55%, rgb(11 37 69 / 0.95) 100%);
+  }
+  .hero__top { display: flex; justify-content: space-between; padding-top: calc(var(--header-h) + var(--space-4)); color: #d5e0e2; }
+  .hero__body { align-self: end; display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--space-6) var(--space-12); align-items: end; padding-bottom: var(--space-8); }
+  .hero__name { grid-column: 1 / -1; font-size: var(--fs-mega); font-weight: 800; line-height: 0.78; letter-spacing: -0.065em; margin-left: -0.05em; }
+  .hero__letters { display: inline-flex; align-items: flex-start; }
+  .hero__letters > span { display: inline-block; }
+  .hero__letters > .hero__one {
+    display: inline-grid;
+    place-items: center;
+    font-size: 0.4em;
+    width: 1.15em;
+    height: 1.15em;
+    margin: 0.12em 0 0 0.14em;
+    letter-spacing: 0;
+    line-height: 1;
+    background: var(--dolphin);
+    color: var(--white);
+    border-radius: 3px;
+  }
+  .hero__line { max-width: 18ch; font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; }
+  .hero__aside { display: grid; gap: var(--space-6); justify-items: start; color: #dfe7e8; max-width: 46ch; }
+  @media (max-width: 900px) {
+    .hero__body { grid-template-columns: 1fr; }
+  }
+
+  .ticker { background: var(--dolphin); color: var(--white); overflow: hidden; padding-block: 0.85rem; }
+  .ticker__track { display: flex; width: max-content; font-size: 0.8rem; }
+  .ticker span { display: inline-flex; align-items: center; gap: 2.5rem; padding-right: 2.5rem; white-space: nowrap; }
+  .ticker span::after { content: ''; width: 6px; height: 6px; border: 1.5px solid currentColor; rotate: 45deg; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__media :global(img) { animation: drift 26s var(--ease-in-out) infinite alternate; }
+    @keyframes drift { from { transform: scale(1.05); } to { transform: scale(1.15) translate(-1.5%, -1%); } }
+    .hero__letters > span { animation: rise 1.2s var(--ease-out) both; animation-delay: calc(0.1s + var(--d) * 0.06s); }
+    @keyframes rise { from { opacity: 0; transform: translateY(0.5em) rotate(4deg); } }
+    .hero__line, .hero__aside, .hero__top { animation: fade-up 1s var(--ease-out) 0.55s both; }
+    .hero__aside { animation-delay: 0.7s; }
+    @keyframes fade-up { from { opacity: 0; transform: translateY(24px); } }
+    .ticker__track { animation: ticker 45s linear infinite; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+  }
+
+  /* Intro -------------------------------------------------------------- */
+  .intro__grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: var(--space-16); align-items: start; }
+  .intro__text { display: grid; gap: var(--space-8); }
+  .intro h2 { font-size: clamp(2rem, 1.2rem + 3vw, 3.75rem); max-width: 18ch; }
+  .specs { border-top: 1.5px solid var(--ink); }
+  .specs__row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); padding-block: var(--space-4); border-bottom: 1px solid var(--line); }
+  .specs dt { color: var(--ink-soft); }
+  .specs dd { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.25rem, 1.5rem + 2.5vw, 3.5rem); letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .specs small { font-size: 0.4em; letter-spacing: 0; margin-left: 0.15em; color: var(--dolphin); }
+  .intro__fig { position: sticky; top: calc(var(--header-h) + var(--space-6)); }
+  .intro__fig :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-sm); }
+  .intro__fig figcaption { margin-top: var(--space-3); color: var(--ink-soft); }
+  @media (max-width: 900px) { .intro__grid { grid-template-columns: 1fr; gap: var(--space-12); } .intro__fig { position: static; } }
+
+  /* On board ----------------------------------------------------------- */
+  .onboard__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--space-6); align-items: start; }
+  .ob { position: relative; }
+  .ob :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-sm); }
+  .ob--a { grid-row: 1 / 3; }
+  .ob--a :global(img) { aspect-ratio: 4 / 5; }
+  .ob--b :global(img), .ob--c :global(img) { aspect-ratio: 1; }
+  .ob figcaption { position: absolute; left: var(--space-3); bottom: var(--space-3); padding: 0.3rem 0.55rem; background: var(--paper); color: var(--ink); border-radius: 2px; }
+  .points { grid-column: 2 / 4; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+  .points li { display: grid; gap: var(--space-2); align-content: start; padding-top: var(--space-4); border-top: 1.5px solid var(--ink); }
+  .points__n { color: var(--dolphin); }
+  .points h3 { font-size: 1.35rem; }
+  .points p { font-size: var(--fs-sm); }
+  @media (max-width: 1000px) {
+    .onboard__grid { grid-template-columns: 1fr 1fr; }
+    .ob--a { grid-column: 1 / -1; grid-row: auto; }
+    .ob--a :global(img) { aspect-ratio: 16 / 10; }
+    .points { grid-column: 1 / -1; grid-template-columns: 1fr; }
+  }
+
+  /* Dive log ----------------------------------------------------------- */
+  .divelog { overflow: hidden; isolation: isolate; }
+  .divelog :global(.divelog__contours) { color: rgb(60 196 214 / 0.13); }
+  .log { list-style: none; padding: 0; border-top: 1px solid var(--line-dark); }
+  .log li { border-bottom: 1px solid var(--line-dark); }
+  .log__row {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr 15rem 7.5rem 0rem;
+    align-items: center;
+    gap: var(--space-6);
+    padding-block: var(--space-6);
+    text-decoration: none;
+    transition: grid-template-columns 0.6s var(--ease-out);
+  }
+  .log__n { color: var(--dolphin); font-size: 0.85rem; }
+  .log__name { display: grid; gap: 0.35rem; }
+  .log__title { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 1rem + 2.2vw, 3rem); letter-spacing: -0.04em; line-height: 1; transition: color 0.3s, transform 0.6s var(--ease-out); }
+  .log__dives { font-size: var(--fs-sm); color: #8fa6b0; }
+  .log__meta { display: grid; gap: 0.3rem; color: #a9bcc5; font-size: 0.7rem; }
+  .log__fact { color: var(--sand); }
+  .log .badge { justify-self: start; }
+  .log__thumb { overflow: hidden; height: 7rem; border-radius: var(--radius-sm); opacity: 0; transition: opacity 0.4s; }
+  .log__thumb :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  @media (hover: hover) and (min-width: 1000px) {
+    .log__row:hover { grid-template-columns: 3.5rem 1fr 15rem 7.5rem 10rem; }
+    .log__row:hover .log__thumb { opacity: 1; }
+    .log__row:hover .log__title { color: var(--lagoon); transform: translateX(0.5rem); }
+  }
+  @media (max-width: 999px) {
+    .log__row { grid-template-columns: 2.5rem 1fr 5.5rem; grid-template-areas: 'n name thumb' 'n meta thumb' 'n badge thumb'; gap: var(--space-2) var(--space-4); align-items: start; }
+    .log__n { grid-area: n; padding-top: 0.4rem; }
+    .log__name { grid-area: name; }
+    .log__meta { grid-area: meta; }
+    .log .badge { grid-area: badge; }
+    .log__thumb { grid-area: thumb; opacity: 1; height: 5.5rem; }
+  }
+
+  /* Instagram ---------------------------------------------------------- */
+  .insta__head { display: grid; gap: var(--space-4); margin-bottom: var(--space-12); }
+  .insta__handle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15em;
+    width: fit-content;
+    max-width: 100%;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.5rem, 0.6rem + 8.5vw, 9.5rem);
+    letter-spacing: -0.06em;
+    line-height: 0.95;
+    text-decoration: none;
+    background: linear-gradient(var(--dolphin), var(--dolphin)) left bottom / 0 6px no-repeat;
+    transition: background-size 0.6s var(--ease-out);
+  }
+  .insta__handle :global(svg) { width: 0.5em; height: 0.5em; flex: none; color: var(--dolphin); transform: rotate(-45deg); transition: transform 0.5s var(--ease-out); }
+  .insta__handle:hover { background-size: 100% 6px; }
+  .insta__handle:hover :global(svg) { transform: rotate(0); }
+
+  .insta__grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(12rem, 1fr); gap: var(--space-3); }
+  .insta__grid li:first-child { grid-column: span 2; grid-row: span 2; }
+  .insta__grid li:nth-child(4) { grid-column: span 2; }
+  .tile { position: relative; display: block; height: 100%; overflow: hidden; border-radius: var(--radius-sm); color: var(--white); }
+  .tile :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
+  .tile__cap { position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 0.5em; padding: var(--space-8) var(--space-4) var(--space-3); font-size: var(--fs-sm); font-weight: 500; background: linear-gradient(transparent, rgb(11 37 69 / 0.85)); transform: translateY(101%); transition: transform 0.5s var(--ease-out); }
+  .tile__cap :global(svg) { width: 1.1em; height: 1.1em; flex: none; }
+  .tile:hover :global(img), .tile:focus-visible :global(img) { transform: scale(1.06); }
+  .tile:hover .tile__cap, .tile:focus-visible .tile__cap { transform: none; }
+  @media (hover: none) { .tile__cap { transform: none; } }
+  @media (max-width: 700px) {
+    .insta__grid { grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(9rem, 1fr); }
+    .insta__grid li:nth-child(4) { grid-column: span 1; }
+  }
+
+  /* CTA ---------------------------------------------------------------- */
+  .cta { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(125deg, var(--dolphin) 0%, var(--dolphin-deep) 55%, var(--abyss-2) 100%); color: var(--white); padding-block: var(--space-section); }
+  .cta :global(.cta__contours) { color: rgb(255 255 255 / 0.16); }
+  .cta__inner { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--space-8) var(--space-12); align-items: end; }
+  .cta__kicker { grid-column: 1 / -1; opacity: 0.85; }
+  .cta__title { font-size: clamp(2.75rem, 1.2rem + 5.5vw, 6.5rem); line-height: 0.92; letter-spacing: -0.055em; }
+  .cta__side { display: grid; gap: var(--space-6); font-size: var(--fs-lg); line-height: 1.5; }
+  .cta .btn--dark { --btn-wipe: var(--paper); }
+  .cta .btn--dark:hover { color: var(--abyss); }
+  @media (max-width: 900px) { .cta__inner { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { site, whatsappLink } from '../data/site';
+
+// Only channels that are filled in src/data/site.ts are shown.
+const channels = [
+  site.contact.whatsapp && { icon: 'whatsapp', label: 'WhatsApp', value: 'Fastest reply', href: whatsappLink(), primary: true },
+  site.contact.email && { icon: 'mail', label: 'Email', value: site.contact.email, href: `mailto:${site.contact.email}` },
+  site.contact.phone && { icon: 'phone', label: 'Phone', value: site.contact.phone, href: `tel:${site.contact.phone}` },
+  { icon: 'instagram', label: 'Instagram', value: `DM ${site.social.instagramHandle}`, href: site.social.instagram, external: true },
+  { icon: 'facebook', label: 'Facebook', value: 'Message the Brina page', href: site.social.facebook, external: true },
+].filter(Boolean) as { icon: 'whatsapp' | 'mail' | 'phone' | 'instagram' | 'facebook'; label: string; value: string; href: string; primary?: boolean; external?: boolean }[];
+
+const tips = [
+  'The week you want. Every trip leaves Sharm el Sheikh on a Saturday.',
+  'How many guests, up to 20.',
+  'Roughly how experienced the group is.',
+];
+---
+<Base title="Contact & Booking" description="Ask about dates and full-charter prices for M/Y Brina 1: dive clubs, agencies and groups of up to 20 guests." overlayHeader>
+  <PageHead
+    eyebrow="Contact & booking"
+    title={'Tell us about <span class="accent">your group</span>'}
+    lead="Brina 1 books as a full charter, for dive clubs, agencies and groups of friends of up to 20. Send your week and group size and we'll come back with availability and a quote."
+    seed={6}
+  />
+
+  <section class="section">
+    <div class="container contact">
+      <div class="stack">
+        <p class="eyebrow">What to send us</p>
+        <ol class="tips" data-stagger>
+          {tips.map((t, i) => <li><span class="mono">0{i + 1}</span>{t}</li>)}
+        </ol>
+      </div>
+
+      <ul class="channels" data-stagger>
+        {channels.map((c) => (
+          <li>
+            <a class:list={['channel', { 'channel--primary': c.primary }]} href={c.href} {...(c.external ? { target: '_blank', rel: 'noopener' } : {})}>
+              <span class="channel__icon"><Icon name={c.icon} /></span>
+              <span class="channel__text"><strong>{c.label}</strong><span>{c.value}</span></span>
+              <Icon name="arrow" class="channel__arrow" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12) var(--space-16); align-items: start; }
+  @media (max-width: 900px) { .contact { grid-template-columns: 1fr; } }
+  .tips { list-style: none; padding: 0; border-top: 1.5px solid var(--ink); }
+  .tips li { display: grid; grid-template-columns: 2.5rem 1fr; gap: var(--space-4); padding-block: var(--space-4); border-bottom: 1px solid var(--line); font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+  .tips .mono { color: var(--dolphin); padding-top: 0.35em; }
+
+  .channels { list-style: none; padding: 0; border-top: 1.5px solid var(--ink); }
+  .channels li { border-bottom: 1px solid var(--line); }
+  .channel { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-2); text-decoration: none; transition: background-color 0.3s, padding 0.4s var(--ease-out); }
+  .channel:hover { background: var(--paper-2); padding-inline: var(--space-4); }
+  .channel__icon { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius-sm); background: var(--abyss); color: var(--paper); }
+  .channel--primary .channel__icon { background: #25d366; color: #fff; }
+  .channel__icon :global(svg) { width: 22px; height: 22px; }
+  .channel__text { display: grid; flex: 1; }
+  .channel__text strong { font-family: var(--font-display); font-size: 1.35rem; letter-spacing: -0.02em; }
+  .channel__text span { font-family: var(--font-mono); font-size: 0.75rem; color: var(--c-muted); }
+  .channel :global(.channel__arrow) { width: 20px; height: 20px; color: var(--c-muted); transition: transform 0.3s var(--ease-out), color 0.3s; }
+  .channel:hover :global(.channel__arrow) { transform: translateX(4px); color: var(--dolphin); }
+</style>

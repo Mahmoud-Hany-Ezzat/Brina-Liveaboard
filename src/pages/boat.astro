@@ -1,0 +1,165 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Gallery from '../components/Gallery.astro';
+import Icon from '../components/Icon.astro';
+import { whatsappLink } from '../data/site';
+import { specs, cabins, cabinAmenities, decks, included, extras } from '../data/boat';
+
+import hero from '../assets/boat/hero.jpg';
+import deckPlan from '../assets/boat/deck-plan.jpg';
+import exterior2 from '../assets/boat/exterior-2.jpg';
+import exterior3 from '../assets/boat/exterior-3.jpg';
+import deck from '../assets/boat/deck.jpg';
+import saloon1 from '../assets/boat/saloon-1.jpg';
+import saloon2 from '../assets/boat/saloon-2.jpg';
+import saloon3 from '../assets/boat/saloon-3.jpg';
+import cDouble from '../assets/cabins/double.jpg';
+import cDouble2 from '../assets/cabins/double-2.jpg';
+import c3 from '../assets/cabins/cabin-3.jpg';
+import c4 from '../assets/cabins/cabin-4.jpg';
+import c5 from '../assets/cabins/cabin-5.jpg';
+import bath from '../assets/cabins/bathroom.jpg';
+
+const gallery = [
+  { src: exterior2, alt: 'Brina 1 at anchor in turquoise water' },
+  { src: exterior3, alt: 'Brina 1 from the bow' },
+  { src: deck, alt: 'Sun deck with sofas and sunbeds' },
+  { src: saloon1, alt: 'Saloon and lounge' },
+  { src: saloon2, alt: 'Dining area in the saloon' },
+  { src: saloon3, alt: 'Saloon seating' },
+  { src: cDouble, alt: 'Double cabin' },
+  { src: cDouble2, alt: 'Double cabin, second view' },
+  { src: c3, alt: 'Guest cabin' },
+  { src: c4, alt: 'Twin cabin' },
+  { src: c5, alt: 'Guest cabin detail' },
+  { src: bath, alt: 'Private cabin bathroom with shower' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: 'M/Y Brina 1 liveaboard',
+  description: '31 m wooden liveaboard yacht, 10 en-suite cabins, up to 20 guests, based in Sharm el Sheikh.',
+  brand: { '@type': 'Brand', name: 'Elwasseem Red Sea Liveaboards' },
+};
+---
+<Base
+  title="The Boat"
+  description="M/Y Brina 1: 31 m wooden liveaboard with 10 en-suite cabins for 20 guests, Nitrox, two RIB tenders and a refitted saloon. Full specs, cabins and deck plan."
+  image={exterior2}
+  overlayHeader
+  jsonLd={jsonLd}
+>
+  <PageHero image={hero} alt="Brina 1 at anchor off the Sinai desert coast" eyebrow="M/Y Brina 1" title={'The <em class="accent">boat</em>'} lead="31 metres, ten en-suite cabins, twenty guests. Comfortable, well kept, and laid out around the diving." meta={['LOA 31 m', '10 cabins', 'Nitrox on board', '2 RIB tenders', 'Refit 2021–22']} />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Life on board</p>
+        <h2 data-words>Four decks, one <span class="accent">routine</span></h2>
+      </div>
+      <div class="grid grid-4" data-stagger>
+        {decks.map((d, i) => (
+          <article class="deck-card">
+            <span class="mono deck-card__n">Deck 0{i + 1}</span>
+            <h3>{d.name}</h3>
+            <p class="muted">{d.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="cabins">
+    <div class="container split">
+      <div class="stack" data-reveal="left">
+        <p class="eyebrow">Cabins</p>
+        <h2>Ten cabins, each with its own bathroom</h2>
+        <table class="cabins">
+          <thead><tr><th scope="col">Deck</th><th scope="col">Cabin</th><th scope="col">Beds</th></tr></thead>
+          <tbody>
+            {cabins.map((c) => (
+              <tr><td>{c.deck}</td><td>{c.name}{c.note && <span class="muted"> · {c.note}</span>}</td><td>{c.count} × {c.beds}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <ul class="ticks">{cabinAmenities.map((a) => <li><Icon name="check" /> {a}</li>)}</ul>
+      </div>
+      <figure class="plan" data-reveal="right">
+        <a href={deckPlan.src}>
+          <Image src={deckPlan} alt="Deck plan of Brina 1: lower, main, upper and sun deck" widths={[480, 800, 1280]} sizes="(max-width: 900px) 100vw, 50vw" format="webp" quality={80} />
+        </a>
+        <figcaption class="mono">Fig. 02 · Deck plan. Tap to enlarge</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Gallery</p>
+        <h2>Take a look around</h2>
+      </div>
+      <Gallery images={gallery} />
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container grid grid-2" data-stagger>
+      <div class="card card__body stack incl">
+        <h3>Included</h3>
+        <ul class="ticks">{included.map((i) => <li><Icon name="check" /> {i}</li>)}</ul>
+      </div>
+      <div class="card card__body stack">
+        <h3>Extras</h3>
+        <ul class="ticks ticks--plus">{extras.map((i) => <li><Icon name="plus" /> {i}</li>)}</ul>
+        <p class="muted">Ask us for current extra prices.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="specs">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Technical</p>
+        <h2>Specifications</h2>
+      </div>
+      <div class="grid grid-2">
+        {specs.map((g) => (
+          <table class="spec" data-reveal>
+            <caption>{g.group}</caption>
+            <tbody>{g.rows.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
+          </table>
+        ))}
+      </div>
+      <p class="muted refit">Annual maintenance every December at the Safaga shipyard. Saloon, dining area and decks rebuilt in the 2021–22 refit.</p>
+      <p><a class="btn btn--cta" href={whatsappLink('Hello! I would like a quote for a Brina 1 charter.')}><Icon name="whatsapp" /> Ask for a quote</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .split { display: grid; gap: var(--space-12); grid-template-columns: 1fr 1fr; align-items: start; }
+  @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+  .ticks { list-style: none; padding: 0; display: grid; gap: var(--space-2); }
+  .ticks li { display: flex; gap: var(--space-3); align-items: center; }
+  .ticks :global(svg) { color: var(--cyan-500); width: 1.2em; height: 1.2em; flex: none; }
+  .ticks--plus :global(svg) { color: var(--coral-500); }
+
+  table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+  th, td { text-align: left; padding: var(--space-3) var(--space-2); border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-muted); border-bottom: 1.5px solid var(--ink); }
+  .spec caption { text-align: left; font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; padding-bottom: var(--space-3); border-bottom: 1.5px solid var(--ink); }
+  .spec th { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--c-muted); width: 42%; padding-top: 0.95rem; }
+  .plan { background: var(--c-surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: var(--space-4); }
+  .plan figcaption { color: var(--c-muted); margin-top: var(--space-3); }
+  .deck-card { display: grid; gap: var(--space-3); align-content: start; padding-top: var(--space-4); border-top: 1.5px solid var(--ink); }
+  .deck-card__n { color: var(--dolphin); }
+  .deck-card h3 { font-size: 1.5rem; }
+  .incl { border-top: 3px solid var(--lagoon-ink); }
+  .spec tbody tr { transition: background-color 0.2s; }
+  .spec tbody tr:hover { background: var(--paper-2); }
+  .refit { margin-block: var(--space-8) var(--space-6); }
+</style>
