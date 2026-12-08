@@ -351,25 +351,24 @@ const specs = [31, 20, 10, 3].map((count, i) => ({ count, ...h.specs[i] }));
   .log li { border-bottom: 1px solid var(--line-dark); }
   .log__row {
     display: grid;
-    grid-template-columns: 3.5rem 1fr 15rem 7.5rem 0rem;
+    /* The photo column is always reserved, so hovering never re-wraps long names. */
+    grid-template-columns: 3.5rem 1fr 15rem 7.5rem 10rem;
     align-items: center;
     gap: var(--space-6);
     padding-block: var(--space-6);
     text-decoration: none;
-    transition: grid-template-columns 0.6s var(--ease-out);
   }
   .log__n { color: var(--dolphin); font-size: 0.85rem; }
   .log__name { display: grid; gap: 0.35rem; }
-  .log__title { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 1rem + 2.2vw, 3rem); letter-spacing: -0.04em; line-height: 1; transition: color 0.3s, transform 0.6s var(--ease-out); }
+  .log__title { text-wrap: balance; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 1rem + 2.2vw, 3rem); letter-spacing: -0.04em; line-height: 1; transition: color 0.3s, transform 0.6s var(--ease-out); }
   .log__dives { font-size: var(--fs-sm); color: #8fa6b0; }
   .log__meta { display: grid; gap: 0.3rem; color: #a9bcc5; font-size: 0.7rem; }
   .log__fact { color: var(--sand); }
   .log .badge { justify-self: start; }
-  .log__thumb { overflow: hidden; height: 7rem; border-radius: var(--radius-sm); opacity: 0; transition: opacity 0.4s; }
+  .log__thumb { overflow: hidden; height: 7rem; border-radius: var(--radius-sm); opacity: 0; clip-path: inset(0 0 0 100% round var(--radius-sm)); transition: opacity 0.4s, clip-path 0.6s var(--ease-out); }
   .log__thumb :global(img) { width: 100%; height: 100%; object-fit: cover; }
   @media (hover: hover) and (min-width: 1000px) {
-    .log__row:hover { grid-template-columns: 3.5rem 1fr 15rem 7.5rem 10rem; }
-    .log__row:hover .log__thumb { opacity: 1; }
+    .log__row:hover .log__thumb { opacity: 1; clip-path: inset(0 0 0 0 round var(--radius-sm)); }
     .log__row:hover .log__title { color: var(--lagoon); transform: translateX(0.5rem); }
   }
   @media (max-width: 999px) {
@@ -378,7 +377,7 @@ const specs = [31, 20, 10, 3].map((count, i) => ({ count, ...h.specs[i] }));
     .log__name { grid-area: name; }
     .log__meta { grid-area: meta; }
     .log .badge { grid-area: badge; }
-    .log__thumb { grid-area: thumb; opacity: 1; height: 5.5rem; }
+    .log__thumb { grid-area: thumb; opacity: 1; clip-path: none; height: 5.5rem; }
   }
 
   /* Instagram ---------------------------------------------------------- */
