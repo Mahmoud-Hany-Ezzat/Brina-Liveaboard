@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import ScheduleList from '../components/ScheduleList.astro';
 import Contours from '../components/Contours.astro';
 import Icon from '../components/Icon.astro';
+import { url } from '../lib/url';
 import { site, whatsappLink } from '../data/site';
 import { itinerary, sites } from '../data/itinerary';
 import { posts } from '../data/instagram';
@@ -89,7 +90,7 @@ const onboard = [
       <div class="hero__aside">
         <p>Ras Mohammed, the Thistlegorm and the Abu Nuhas wrecks. Seven nights on a 31 m yacht with room for 20 divers.</p>
         <div class="actions">
-          <a class="btn btn--cta" href="/schedule/">See dates <Icon name="arrow" /></a>
+          <a class="btn btn--cta" href={url('/schedule/')}>See dates <Icon name="arrow" /></a>
           <a class="btn btn--glass" href={whatsappLink()}><Icon name="whatsapp" /> Message us</a>
         </div>
       </div>
@@ -159,7 +160,7 @@ const onboard = [
           ))}
         </ol>
       </div>
-      <p class="more"><a class="btn btn--dark" href="/boat/">Cabins, deck plan and specs <Icon name="arrow" /></a></p>
+      <p class="more"><a class="btn btn--dark" href={url('/boat/')}>Cabins, deck plan and specs <Icon name="arrow" /></a></p>
     </div>
   </section>
 
@@ -178,7 +179,7 @@ const onboard = [
       <ol class="log" data-stagger>
         {sites.map((s, i) => (
           <li>
-            <a class="log__row" href="/itinerary/">
+            <a class="log__row" href={url('/itinerary/')}>
               <span class="mono log__n">{String(i + 1).padStart(2, '0')}</span>
               <span class="log__name">
                 <span class="log__title">{s.name}</span>
@@ -196,7 +197,7 @@ const onboard = [
           </li>
         ))}
       </ol>
-      <p class="more"><a class="btn btn--lagoon" href="/itinerary/">The full route <Icon name="arrow" /></a></p>
+      <p class="more"><a class="btn btn--lagoon" href={url('/itinerary/')}>The full route <Icon name="arrow" /></a></p>
     </div>
   </section>
 
@@ -241,7 +242,7 @@ const onboard = [
       <div data-reveal>
         <ScheduleList departures={upcoming} limit={6} />
       </div>
-      {upcoming.length > 6 && <p class="more"><a class="btn btn--dark" href="/schedule/">All dates <Icon name="arrow" /></a></p>}
+      {upcoming.length > 6 && <p class="more"><a class="btn btn--dark" href={url('/schedule/')}>All dates <Icon name="arrow" /></a></p>}
     </div>
   </section>
 
@@ -255,7 +256,7 @@ const onboard = [
         <p>Send the week you want and how many divers. We reply with availability and a charter quote, usually within a day.</p>
         <div class="actions">
           <a class="btn btn--dark" href={whatsappLink()}><Icon name="whatsapp" /> Message on WhatsApp</a>
-          <a class="btn btn--ghost" href="/contact/">Other ways to reach us</a>
+          <a class="btn btn--ghost" href={url('/contact/')}>Other ways to reach us</a>
         </div>
       </div>
     </div>

@@ -4,7 +4,10 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://liveaboard-brina1-redsea.com',
+  // Defaults are for the real domain. The GitHub Pages workflow overrides them
+  // (e.g. https://mahmoud-hany-ezzat.github.io + /Brina-Liveaboard).
+  site: process.env.SITE_URL || 'https://liveaboard-brina1-redsea.com',
+  base: process.env.BASE_PATH || '/',
   trailingSlash: 'always',
   integrations: [sitemap()],
   build: {

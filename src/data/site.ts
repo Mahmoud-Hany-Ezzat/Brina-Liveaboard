@@ -1,3 +1,5 @@
+import { url } from '../lib/url';
+
 // Global site settings. Fill the TODO values before launch.
 
 export const site = {
@@ -25,14 +27,14 @@ export const site = {
   },
 
   nav: [
-    { href: '/boat/', label: 'The Boat' },
-    { href: '/itinerary/', label: 'Itinerary' },
-    { href: '/schedule/', label: 'Dates & Prices' },
-    { href: '/contact/', label: 'Contact' },
+    { href: url('/boat/'), label: 'The Boat' },
+    { href: url('/itinerary/'), label: 'Itinerary' },
+    { href: url('/schedule/'), label: 'Dates & Prices' },
+    { href: url('/contact/'), label: 'Contact' },
   ],
 } as const;
 
 export function whatsappLink(message = 'Hello Brina 1! I would like to ask about availability.') {
-  if (!site.contact.whatsapp) return '/contact/';
+  if (!site.contact.whatsapp) return url('/contact/');
   return `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(message)}`;
 }

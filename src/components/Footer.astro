@@ -1,6 +1,7 @@
 ---
 import { site, whatsappLink } from '../data/site';
 import Icon from './Icon.astro';
+import { url } from '../lib/url';
 import Contours from './Contours.astro';
 import { Image } from 'astro:assets';
 import logoWhite from '../assets/brand/brina-logo-white.png';
@@ -38,7 +39,7 @@ const year = new Date().getFullYear();
 
   <div class="container footer__legal">
     <p>© {year} {site.company}</p>
-    <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Booking terms</a></p>
+    <p><a href={url('/privacy/')}>Privacy</a> · <a href={url('/terms/')}>Booking terms</a></p>
   </div>
 </footer>
 

@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://liveaboard-brina1-redsea.com/sitemap-index.xml

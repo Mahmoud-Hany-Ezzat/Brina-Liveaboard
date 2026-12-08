@@ -2,6 +2,7 @@
 import { site, whatsappLink } from '../data/site';
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
+import { url } from '../lib/url';
 import logoBlue from '../assets/brand/brina-logo.png';
 import logoWhite from '../assets/brand/brina-logo-white.png';
 
@@ -11,7 +12,7 @@ const path = Astro.url.pathname;
 ---
 <header class:list={['header', { 'header--overlay': overlay }]} data-header>
   <div class="container header__inner">
-    <a href="/" class="logo" aria-label="Brina 1, home">
+    <a href={url('/')} class="logo" aria-label="Brina Liveaboard, home">
       <Image src={logoWhite} alt="" class="logo__img logo__img--white" width={140} densities={[1, 2]} loading="eager" />
       <Image src={logoBlue} alt="" class="logo__img logo__img--blue" width={140} densities={[1, 2]} loading="eager" />
     </a>

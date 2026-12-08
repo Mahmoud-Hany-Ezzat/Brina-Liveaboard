@@ -11,6 +11,7 @@ import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
+import { url } from '../lib/url';
 import { site, whatsappLink } from '../data/site';
 import ogDefault from '../assets/boat/broadside.jpg';
 
@@ -46,8 +47,8 @@ const organization = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#061a2e" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
     <link rel="preload" href={bodyUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={displayUrl} as="font" type="font/woff2" crossorigin />
 
