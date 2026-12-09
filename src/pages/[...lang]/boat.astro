@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Gallery from '../../components/Gallery.astro';
 import Icon from '../../components/Icon.astro';
-import { site, whatsappLink } from '../../data/site';
+import { site, whatsappLink, contactIcon } from '../../data/site';
 import { langPaths, useLang } from '../../i18n';
 
 import hero from '../../assets/boat/underway.jpg';
@@ -124,7 +124,7 @@ const jsonLd = {
         ))}
       </div>
       <p class="muted refit">{b.refit}</p>
-      <p><a class="btn btn--cta" href={whatsappLink(t.wa.boatQuote, lang)}><Icon name="whatsapp" /> {b.askQuote}</a></p>
+      <p><a class="btn btn--cta" href={whatsappLink(t.wa.boatQuote, lang)}><Icon name={contactIcon} /> {b.askQuote}</a></p>
     </div>
   </section>
 </Base>

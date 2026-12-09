@@ -36,6 +36,7 @@ const de: Dict = {
 
   wa: {
     fab: 'Schreib uns auf WhatsApp',
+    fabContact: "Kontakt",
     hello: 'Hallo VIP Brina! Ich möchte nach freien Terminen fragen.',
     nextSeason: 'Hallo! Könnt ihr mir die Termine und Preise der nächsten Saison für VIP Brina schicken?',
     week: (date: string) => `Hallo! Ist VIP Brina in der Woche ab ${date} frei?`,
@@ -142,12 +143,15 @@ const de: Dict = {
     datesTitle: 'Wähle deine <span class="accent">Woche</span>.',
     datesLead:
       'Jede Tour startet samstags in Sharm el Sheikh und wird als Vollcharter gebucht, für Tauchclubs, Agenturen und Freundesgruppen.',
+    datesEmptyTitle: "Bald zurück von der Werft. Sichere dir deinen <span class=\"accent\">Samstag</span>.",
+    datesEmptyLead: "VIP Brina ist in der Winterwartung in Safaga. Die Abfahrten der nächsten Saison erscheinen hier, sobald sie feststehen.",
     allDates: 'Alle Termine',
     ctaKicker: 'Bis zu 20 Gäste · Vollcharter',
     ctaTitle: 'Bring deine Gruppe mit. Um die Woche kümmern wir uns.',
     ctaText:
       'Schick uns die gewünschte Woche und die Zahl der Taucher. Wir antworten mit freien Terminen und einem Charterangebot, meist innerhalb eines Tages.',
     ctaWhatsapp: 'Auf WhatsApp schreiben',
+    ctaEnquire: "Anfrage senden",
     ctaOther: 'Andere Kontaktwege',
   },
 
@@ -304,9 +308,11 @@ const de: Dict = {
     booked: 'Verchartert',
     lowSeason: 'Nebensaison',
     enquire: 'Anfragen',
-    emptyTitle: 'Die Termine der nächsten Saison werden gerade festgelegt',
-    emptyText: 'Schreib uns für den aktuellen Kalender und die Vollcharter-Preise. Wir antworten meist innerhalb eines Tages.',
-    askDates: 'Termine anfragen',
+    emptyTitle: "Die Samstage der nächsten Saison öffnen bald",
+    emptyText: "Sag uns die gewünschte Woche und die Zahl der Taucher. Wir merken eure Gruppe vor, bevor der Kalender öffentlich wird, und antworten innerhalb eines Tages.",
+    askDates: "Woche vormerken lassen",
+    ghostRow: "Sa → Sa · 7 Nächte",
+    opening: "Bald buchbar",
   },
 
   contact: {

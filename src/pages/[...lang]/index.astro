@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import ScheduleList from '../../components/ScheduleList.astro';
 import Contours from '../../components/Contours.astro';
 import Icon from '../../components/Icon.astro';
-import { site, whatsappLink } from '../../data/site';
+import { site, whatsappLink, contactIcon, hasWhatsapp } from '../../data/site';
 import { sites } from '../../data/itinerary';
 import { posts } from '../../data/instagram';
 import { getUpcoming } from '../../lib/schedule';
@@ -83,7 +83,7 @@ const specs = [31, 20, 10, 3].map((count, i) => ({ count, ...h.specs[i] }));
         <p>{h.aside}</p>
         <div class="actions">
           <a class="btn btn--cta" href={l('/schedule/')}>{h.seeDates} <Icon name="arrow" /></a>
-          <a class="btn btn--glass" href={whatsappLink(t.wa.hello, lang)}><Icon name="whatsapp" /> {h.messageUs}</a>
+          <a class="btn btn--glass" href={whatsappLink(t.wa.hello, lang)}><Icon name={contactIcon} /> {t.schedule.enquire}</a>
         </div>
       </div>
     </div>
@@ -227,9 +227,10 @@ const specs = [31, 20, 10, 3].map((count, i) => ({ count, ...h.specs[i] }));
       <div class="section-head section-head--split">
         <div class="stack">
           <p class="eyebrow">{h.departures}</p>
-          <h2 data-words set:html={h.datesTitle} />
+          {/* Between seasons there is nothing to pick yet: say so, and ask for the week instead. */}
+          <h2 data-words set:html={upcoming.length ? h.datesTitle : h.datesEmptyTitle} />
         </div>
-        <p class="lead" data-reveal>{h.datesLead}</p>
+        <p class="lead" data-reveal>{upcoming.length ? h.datesLead : h.datesEmptyLead}</p>
       </div>
       <div data-reveal>
         <ScheduleList departures={upcoming} limit={6} />
@@ -247,7 +248,7 @@ const specs = [31, 20, 10, 3].map((count, i) => ({ count, ...h.specs[i] }));
       <div class="cta__side">
         <p>{h.ctaText}</p>
         <div class="actions">
-          <a class="btn btn--dark" href={whatsappLink(t.wa.hello, lang)}><Icon name="whatsapp" /> {h.ctaWhatsapp}</a>
+          <a class="btn btn--dark" href={whatsappLink(t.wa.hello, lang)}><Icon name={contactIcon} /> {hasWhatsapp ? h.ctaWhatsapp : h.ctaEnquire}</a>
           <a class="btn btn--ghost" href={l('/contact/')}>{h.ctaOther}</a>
         </div>
       </div>

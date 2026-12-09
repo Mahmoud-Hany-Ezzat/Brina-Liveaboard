@@ -33,6 +33,12 @@ export const site = {
   ],
 } as const;
 
+/** True once a WhatsApp number is filled in above. */
+export const hasWhatsapp = Boolean(site.contact.whatsapp);
+
+/** Icon for enquiry buttons: WhatsApp only when they really open WhatsApp. */
+export const contactIcon = hasWhatsapp ? ('whatsapp' as const) : ('chat' as const);
+
 /** WhatsApp chat link with a prefilled message. Falls back to the contact page until a number is set. */
 export function whatsappLink(message: string, lang = 'en') {
   if (!site.contact.whatsapp) return lurl(lang, '/contact/');

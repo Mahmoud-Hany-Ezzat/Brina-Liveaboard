@@ -26,6 +26,7 @@ const en = {
 
   wa: {
     fab: 'Chat with us on WhatsApp',
+    fabContact: "Contact us",
     hello: 'Hello VIP Brina! I would like to ask about availability.',
     nextSeason: 'Hello! Could you send me the next season dates and prices for VIP Brina?',
     week: (date: string) => `Hello! Is VIP Brina available for the week of ${date}?`,
@@ -131,11 +132,14 @@ const en = {
     datesTitle: 'Pick your <span class="accent">week</span>.',
     datesLead:
       'Every trip leaves Sharm el Sheikh on a Saturday and books as a full charter, for dive clubs, agencies and groups of friends.',
+    datesEmptyTitle: "Back from the yard soon. Hold your <span class=\"accent\">Saturday</span>.",
+    datesEmptyLead: "VIP Brina is in her winter maintenance at Safaga. Next season's departures appear here as soon as they're set.",
     allDates: 'All dates',
     ctaKicker: 'Up to 20 guests · Full charter',
     ctaTitle: "Bring your group. We'll handle the week.",
     ctaText: 'Send the week you want and how many divers. We reply with availability and a charter quote, usually within a day.',
     ctaWhatsapp: 'Message on WhatsApp',
+    ctaEnquire: "Send an enquiry",
     ctaOther: 'Other ways to reach us',
   },
 
@@ -292,9 +296,11 @@ const en = {
     booked: 'Chartered',
     lowSeason: 'Low season',
     enquire: 'Enquire',
-    emptyTitle: "Next season's dates are being finalised",
-    emptyText: 'Message us for the newest calendar and full-charter prices. We usually reply within a day.',
-    askDates: 'Ask for dates',
+    emptyTitle: "Next season's Saturdays open soon",
+    emptyText: "Tell us the week you want and how many divers. We'll pencil your group in before the calendar goes public, and reply within a day.",
+    askDates: "Ask to hold a week",
+    ghostRow: "Sat → Sat · 7 nights",
+    opening: "Opening soon",
   },
 
   contact: {

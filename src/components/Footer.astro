@@ -1,5 +1,5 @@
 ---
-import { site, whatsappLink } from '../data/site';
+import { site, whatsappLink, hasWhatsapp } from '../data/site';
 import Icon from './Icon.astro';
 import { useLang } from '../i18n';
 import Contours from './Contours.astro';
@@ -29,7 +29,7 @@ const { lang, t, l } = useLang(Astro.params);
     <div>
       <p class="mono footer__title">{t.footer.talk}</p>
       <ul>
-        <li><a href={whatsappLink(t.wa.hello, lang)}><Icon name="whatsapp" /> WhatsApp</a></li>
+        {hasWhatsapp && <li><a href={whatsappLink(t.wa.hello, lang)}><Icon name="whatsapp" /> WhatsApp</a></li>}
         {site.contact.email && <li><a href={`mailto:${site.contact.email}`}><Icon name="mail" /> {site.contact.email}</a></li>}
         {site.contact.phone && <li><a href={`tel:${site.contact.phone}`}><Icon name="phone" /> {site.contact.phone}</a></li>}
         <li><a href={site.social.instagram} rel="noopener" target="_blank"><Icon name="instagram" /> {site.social.instagramHandle}</a></li>

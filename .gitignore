@@ -9,3 +9,4 @@ dist/
 # Raw source photos from the client; only optimised copies go in src/assets
 resources/
 .claude/
+.impeccable/

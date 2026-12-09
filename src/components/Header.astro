@@ -1,5 +1,5 @@
 ---
-import { site, whatsappLink } from '../data/site';
+import { site, whatsappLink, contactIcon } from '../data/site';
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { lurl } from '../lib/url';
@@ -36,7 +36,7 @@ const route = routeOf(Astro.url.pathname);
           ))}
         </ul>
         <a class="btn btn--cta nav__cta" href={whatsappLink(t.wa.hello, lang)}>
-          <Icon name="whatsapp" /> {t.header.checkDates}
+          <Icon name={contactIcon} /> {t.schedule.enquire}
         </a>
         <details class="lang" data-lang>
           <summary aria-label={t.header.language}>{langCodes[lang]}<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" /></svg></summary>

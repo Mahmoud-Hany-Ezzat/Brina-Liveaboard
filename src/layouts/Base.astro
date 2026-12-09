@@ -15,7 +15,7 @@ import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
 import { url, lurl } from '../lib/url';
 import { langs, useLang, routeOf } from '../i18n';
-import { site, whatsappLink } from '../data/site';
+import { site, whatsappLink, contactIcon, hasWhatsapp } from '../data/site';
 import ogDefault from '../assets/boat/broadside.jpg';
 
 interface Props {
@@ -94,8 +94,8 @@ const organization = {
       <span class="gauge__value"><span data-gauge>0</span><small>m</small></span>
     </div>
 
-    <a class="wa-fab" href={whatsappLink(t.wa.hello, lang)} aria-label={t.wa.fab}>
-      <Icon name="whatsapp" />
+    <a class:list={['wa-fab', { 'wa-fab--contact': !hasWhatsapp }]} href={whatsappLink(t.wa.hello, lang)} aria-label={hasWhatsapp ? t.wa.fab : t.wa.fabContact}>
+      <Icon name={contactIcon} />
     </a>
 
     <script>
@@ -191,19 +191,22 @@ const organization = {
         width: 58px;
         height: 58px;
         border-radius: 50%;
-        background: #25d366;
+        --fab: #25d366;
+        background: var(--fab);
         color: #fff;
         isolation: isolate;
         box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
         transition: transform 0.2s;
       }
       .wa-fab:hover { transform: scale(1.08); }
+      /* No WhatsApp number yet: a navy contact button, not a green WhatsApp promise. */
+      .wa-fab--contact { --fab: var(--dolphin-deep); }
       .wa-fab::before {
         content: '';
         position: absolute;
         inset: 0;
         border-radius: inherit;
-        background: #25d366;
+        background: var(--fab);
         z-index: -1;
         animation: wa-pulse 2.8s var(--ease-out) infinite;
       }

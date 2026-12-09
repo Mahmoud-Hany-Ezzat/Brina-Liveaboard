@@ -36,6 +36,7 @@ const it: Dict = {
 
   wa: {
     fab: 'Scrivici su WhatsApp',
+    fabContact: "Contattaci",
     hello: 'Ciao VIP Brina! Vorrei informazioni sulla disponibilità.',
     nextSeason: 'Ciao! Potete inviarmi le date e i prezzi della prossima stagione di VIP Brina?',
     week: (date: string) => `Ciao! VIP Brina è disponibile per la settimana del ${date}?`,
@@ -142,12 +143,15 @@ const it: Dict = {
     datesTitle: 'Scegli la tua <span class="accent">settimana</span>.',
     datesLead:
       'Ogni crociera parte da Sharm el Sheikh di sabato e si prenota come noleggio esclusivo, per diving club, agenzie e gruppi di amici.',
+    datesEmptyTitle: "Presto di ritorno dal cantiere. Blocca il tuo <span class=\"accent\">sabato</span>.",
+    datesEmptyLead: "VIP Brina è nella manutenzione invernale a Safaga. Le partenze della prossima stagione compariranno qui appena definite.",
     allDates: 'Tutte le date',
     ctaKicker: 'Fino a 20 ospiti · Noleggio esclusivo',
     ctaTitle: 'Porta il tuo gruppo. Alla settimana pensiamo noi.',
     ctaText:
       'Indicaci la settimana e quanti sub siete. Rispondiamo con disponibilità e preventivo, di solito entro un giorno.',
     ctaWhatsapp: 'Scrivici su WhatsApp',
+    ctaEnquire: "Invia una richiesta",
     ctaOther: 'Altri modi per contattarci',
   },
 
@@ -304,9 +308,11 @@ const it: Dict = {
     booked: 'Noleggiata',
     lowSeason: 'Bassa stagione',
     enquire: 'Richiedi',
-    emptyTitle: 'Stiamo definendo le date della prossima stagione',
-    emptyText: 'Scrivici per il calendario aggiornato e i prezzi del noleggio esclusivo. Di solito rispondiamo entro un giorno.',
-    askDates: 'Chiedi le date',
+    emptyTitle: "I sabati della prossima stagione aprono presto",
+    emptyText: "Dicci la settimana che vuoi e quanti sub siete. Blocchiamo la settimana per il vostro gruppo prima che il calendario sia pubblico e rispondiamo entro un giorno.",
+    askDates: "Chiedi di bloccare una settimana",
+    ghostRow: "Sab → Sab · 7 notti",
+    opening: "In apertura",
   },
 
   contact: {

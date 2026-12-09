@@ -1,6 +1,6 @@
 ---
 import type { Departure } from '../lib/schedule';
-import { whatsappLink } from '../data/site';
+import { whatsappLink, contactIcon } from '../data/site';
 import Icon from './Icon.astro';
 import { useLang } from '../i18n';
 
@@ -22,12 +22,20 @@ for (const d of list) {
 }
 ---
 {list.length === 0 ? (
-  <div class="empty card card__body">
-    <h3>{s.emptyTitle}</h3>
-    <p class="muted">{s.emptyText}</p>
-    <a class="btn btn--cta" href={whatsappLink(t.wa.nextSeason, lang)}>
-      <Icon name="whatsapp" /> {s.askDates}
-    </a>
+  <div class="empty">
+    <div class="empty__text">
+      <h3>{s.emptyTitle}</h3>
+      <p class="muted">{s.emptyText}</p>
+      <a class="btn btn--cta" href={whatsappLink(t.wa.nextSeason, lang)}>
+        <Icon name={contactIcon} /> {s.askDates}
+      </a>
+    </div>
+    {/* The shape of the calendar to come: Saturday-to-Saturday weeks, not yet dated. */}
+    <ol class="empty__weeks" aria-hidden="true">
+      {[0, 1, 2].map(() => (
+        <li><span class="empty__row">{s.ghostRow}</span><span class="empty__tag">{s.opening}</span></li>
+      ))}
+    </ol>
   </div>
 ) : (
   <div class="sched">
@@ -62,7 +70,44 @@ for (const d of list) {
 )}
 
 <style>
-  .empty { display: grid; gap: var(--space-4); justify-items: start; max-width: 640px; border-top: 3px solid var(--dolphin); }
+  .empty {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--space-8) var(--space-12);
+    align-items: center;
+    padding: clamp(var(--space-6), 4vw, var(--space-12));
+    background: var(--c-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+  .empty__text { display: grid; gap: var(--space-4); justify-items: start; }
+  .empty__text h3 { text-wrap: balance; }
+  .empty__text p { max-width: 52ch; }
+  .empty__weeks { list-style: none; padding: 0; margin: 0; border-top: 1.5px solid var(--ink); }
+  .empty__weeks li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-2);
+    border-bottom: 1px dashed var(--line);
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    color: var(--c-muted);
+  }
+  /* Later weeks fade out: the calendar is still being written. */
+  .empty__weeks li:nth-child(2) { opacity: 0.7; }
+  .empty__weeks li:nth-child(3) { opacity: 0.4; }
+  .empty__tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.3em 0.7em;
+    border: 1px dashed currentColor;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  @media (max-width: 800px) { .empty { grid-template-columns: 1fr; } }
   .legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); list-style: none; padding: 0; margin-bottom: var(--space-8); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-muted); }
   .legend li { display: flex; align-items: center; gap: 0.6em; }
   .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }

@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import ScheduleList from '../../components/ScheduleList.astro';
 import Icon from '../../components/Icon.astro';
-import { whatsappLink } from '../../data/site';
+import { whatsappLink, contactIcon } from '../../data/site';
 import { getUpcoming } from '../../lib/schedule';
 import { langPaths, useLang } from '../../i18n';
 
@@ -31,7 +31,7 @@ const upcoming = await getUpcoming();
       <!-- TODO: add the season price table once the owners confirm prices. -->
       <div class="stack">
         <p class="lead">{s.pricesLead}</p>
-        <p><a class="btn btn--cta" href={whatsappLink(t.wa.quote, lang)}><Icon name="whatsapp" /> {s.askQuote}</a></p>
+        <p><a class="btn btn--cta" href={whatsappLink(t.wa.quote, lang)}><Icon name={contactIcon} /> {s.askQuote}</a></p>
       </div>
     </div>
   </section>
